@@ -42,6 +42,7 @@ export async function ModelDetailPage({
 
   return (
     <>
+      {/* 01 · Hero */}
       <section className="vignette grain media-dark relative flex min-h-[70vh] items-end overflow-hidden md:min-h-[80vh]">
         <img
           src={vehicle.heroImage}
@@ -54,37 +55,30 @@ export async function ModelDetailPage({
           <HeroIntro>
             <Link
               href={localePath(locale, "/models")}
-              className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.25em] text-fg/70 transition-colors hover:text-fg"
+              className="link-caps"
             >
               <ArrowLeftIcon className="h-3.5 w-3.5 rtl:rotate-180" />
               {dict.detail.backToAllModels}
             </Link>
-            <p className="micro-label mt-8">{label}</p>
             <TextReveal
               as="h1"
               text={name}
               delay={0.15}
-              className="mt-4 max-w-4xl text-4xl font-light leading-[1.02] tracking-tight text-fg md:text-6xl rtl:text-3xl rtl:md:text-5xl"
+              className="display-xl mt-8 max-w-4xl text-fg"
             />
-            <p className="mt-4 text-lg text-fg/60 md:text-xl">
-              {vehicleTagline(vehicle, locale)}
-            </p>
+            <p className="lede mt-5">{vehicleTagline(vehicle, locale)}</p>
+            <p className="micro-label mt-6">{label}</p>
           </HeroIntro>
         </div>
       </section>
 
+      {/* 02 · Price band */}
       <section className="border-b border-line bg-panel">
-        <div className="container-x flex flex-col gap-6 py-8 md:flex-row md:items-center md:justify-between">
+        <div className="container-x flex flex-col gap-6 py-9 md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.25em] text-fg/40">
-              {dict.detail.from}
-            </p>
-            <p className="mt-1 text-3xl font-light text-fg rtl:text-2xl">
-              {formatPriceLocale(vehicle.price, locale)}
-            </p>
-            <p className="mt-2 max-w-md text-xs leading-relaxed text-fg/40">
-              {dict.detail.priceGuideNote}
-            </p>
+            <p className="spec-term">{dict.detail.from}</p>
+            <p className="stat-value mt-2">{formatPriceLocale(vehicle.price, locale)}</p>
+            <p className="note-text mt-2 max-w-md">{dict.detail.priceGuideNote}</p>
           </div>
           <div className="flex flex-wrap gap-3">
             <Link
@@ -100,18 +94,20 @@ export async function ModelDetailPage({
         </div>
       </section>
 
-      <section className="py-20 md:py-24">
+      {/* 03 · Story */}
+      <section className="section">
         <div className="container-x max-w-3xl">
           <Reveal>
             <p className="micro-label">{dict.detail.storyLabel}</p>
-            <p className="mt-6 text-lg leading-relaxed text-fg/70 md:leading-8">
+            <p className="body-text mt-6 text-lg leading-relaxed text-fg/70 md:leading-8">
               {vehicleDescription(vehicle, locale)}
             </p>
           </Reveal>
         </div>
       </section>
 
-      <section className="border-t border-line py-20 md:py-24">
+      {/* 04 · Highlights + specification */}
+      <section className="section border-t border-line">
         <div className="container-x grid gap-16 lg:grid-cols-2 lg:gap-20">
           <Reveal>
             <p className="micro-label">{dict.detail.highlightsLabel}</p>
@@ -119,23 +115,18 @@ export async function ModelDetailPage({
               {highlights.map((point) => (
                 <li key={point} className="flex gap-5 rtl:flex-row-reverse">
                   <span className="mt-3 h-px w-8 shrink-0 bg-accent" />
-                  <p className="text-base leading-relaxed text-fg/80">{point}</p>
+                  <p className="body-text">{point}</p>
                 </li>
               ))}
             </ul>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="micro-label">{dict.detail.specsLabel}</p>
-            <dl className="mt-8 divide-y divide-line border-y border-line">
+            <dl className="spec-list mt-8">
               {specs.map(([labelText, value]) => (
-                <div
-                  key={labelText}
-                  className="flex items-center justify-between gap-6 py-4"
-                >
-                  <dt className="text-xs uppercase tracking-[0.2em] text-fg/40">
-                    {labelText}
-                  </dt>
-                  <dd className="text-start text-sm font-medium text-fg">{value}</dd>
+                <div key={labelText}>
+                  <dt className="spec-term">{labelText}</dt>
+                  <dd className="spec-value">{value}</dd>
                 </div>
               ))}
             </dl>
@@ -143,14 +134,15 @@ export async function ModelDetailPage({
         </div>
       </section>
 
+      {/* 05 · Gallery */}
       {gallery.length > 0 && (
-        <section className="border-t border-line py-20 md:py-24">
+        <section className="section border-t border-line">
           <div className="container-x">
             <Reveal>
               <p className="micro-label">{dict.detail.galleryLabel}</p>
             </Reveal>
-            <StaggerContainer className="mt-8 grid gap-5 sm:grid-cols-2">
-              <StaggerItem className="overflow-hidden border border-line sm:col-span-2">
+            <StaggerContainer className="mt-8 grid gap-6 sm:grid-cols-2">
+              <StaggerItem className="card overflow-hidden sm:col-span-2">
                 <img
                   src={vehicle.heroImage}
                   alt={`${name} ${dict.detail.galleryHeroAlt}`}
@@ -159,7 +151,7 @@ export async function ModelDetailPage({
                 />
               </StaggerItem>
               {gallery.map((src, index) => (
-                <StaggerItem key={src} className="overflow-hidden border border-line">
+                <StaggerItem key={src} className="card overflow-hidden">
                   <img
                     src={src}
                     alt={`${name} ${dict.detail.galleryImageAlt} ${index + 1}`}
@@ -173,15 +165,16 @@ export async function ModelDetailPage({
         </section>
       )}
 
-      <section className="pb-24 md:pb-32">
+      {/* 06 · Test drive CTA */}
+      <section className="section-sm">
         <div className="container-x">
           <Reveal>
-            <div className="media-dark relative overflow-hidden border border-line">
+            <div className="media-dark vignette relative overflow-hidden border border-line">
               <VideoBanner src={vehicle.videoUrl ?? "/videos/engine.mp4"} poster="/images/engine-poster.jpg" />
               <div className="absolute inset-0 bg-ink/65" />
               <div className="relative px-6 py-14 text-center md:py-16">
                 <p className="micro-label">{dict.detail.ctaLabel}</p>
-                <h2 className="mt-4 text-3xl font-light tracking-tight text-fg md:text-4xl rtl:text-2xl rtl:md:text-3xl">
+                <h2 className="display-2 mt-5 text-fg">
                   {dict.detail.ctaTitle} {name} {dict.detail.ctaTitleSuffix}
                 </h2>
                 <Link
@@ -196,7 +189,7 @@ export async function ModelDetailPage({
           <div className="mt-10 text-center">
             <Link
               href={localePath(locale, "/models")}
-              className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.25em] text-fg/70 transition-colors hover:text-fg"
+              className="link-caps"
             >
               <ArrowLeftIcon className="h-3.5 w-3.5 rtl:rotate-180" />
               {dict.detail.backToLineup}

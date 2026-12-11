@@ -24,7 +24,7 @@ export async function SiteFooter({ locale = "en" }: { locale?: Locale }) {
         </div>
 
         <nav aria-label={dict.footer.modelsAria}>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-fg/40">
+          <p className="spec-term">
             {dict.footer.modelsLabel}
           </p>
           <ul className="mt-5 space-y-3">
@@ -58,7 +58,7 @@ export async function SiteFooter({ locale = "en" }: { locale?: Locale }) {
         </nav>
 
         <nav aria-label={dict.footer.companyAria}>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-fg/40">
+          <p className="spec-term">
             {dict.footer.companyLabel}
           </p>
           <ul className="mt-5 space-y-3">
@@ -109,7 +109,7 @@ export async function SiteFooter({ locale = "en" }: { locale?: Locale }) {
         </nav>
 
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-fg/40">
+          <p className="spec-term">
             {dict.footer.hqLabel}
           </p>
           <address className="mt-5 space-y-3 text-sm not-italic leading-relaxed text-fg/60">

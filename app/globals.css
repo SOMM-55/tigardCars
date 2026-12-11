@@ -2,6 +2,21 @@
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
+/* ===========================================================================
+   TIGARD LUXE — design system
+   ---------------------------------------------------------------------------
+   01. Theme tokens            (colour, dark default + light override)
+   02. Base                    (selection, selects, scheme)
+   03. Scopes                  (media-dark, header veil)
+   04. Primitives              (container, micro-label, hairline, marquee…)
+   05. Type scale              (display-xl … body-text, lede, captions)
+   06. Section rhythm          (section, section-sm, section-head)
+   07. Components              (card, link-caps, spec-list, stats, figure)
+   08. Farsi typography        (Estedad, spacing + rhythm corrections)
+   =========================================================================== */
+
+/* --- 01. Theme tokens ----------------------------------------------------- */
+
 @theme {
   /* Dark theme (default): cinematic ink and champagne. */
   --color-ink: #0a0a0b;
@@ -31,6 +46,8 @@ html[data-theme="light"] {
   --color-accent-deep: #6b5326;
 }
 
+/* --- 02. Base ------------------------------------------------------------- */
+
 html {
   color-scheme: dark;
 }
@@ -58,6 +75,8 @@ html[data-theme="light"] {
   --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2326221a' stroke-opacity='0.6' stroke-width='1.5' stroke-linecap='square'/%3E%3C/svg%3E");
 }
 
+/* --- 03. Scopes ----------------------------------------------------------- */
+
 /* Cinematic media scope: sections built over dark video or photo heroes
    keep the dark palette in BOTH themes, so their text, gradients and
    overlays stay legible when the rest of the page is light. */
@@ -80,13 +99,7 @@ html[data-theme="light"] .site-header-veil {
   border-bottom: 1px solid var(--color-line);
 }
 
-.micro-label {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-}
+/* --- 04. Primitives ------------------------------------------------------- */
 
 .container-x {
   margin-inline: auto;
@@ -101,6 +114,14 @@ html[data-theme="light"] .site-header-veil {
   }
 }
 
+.micro-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
 .no-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -109,8 +130,6 @@ html[data-theme="light"] .site-header-veil {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
-
-/* --- Luxury flourishes --------------------------------------------------- */
 
 /* Champagne silk gradient for headline words and key figures. */
 .lux-text {
@@ -194,12 +213,245 @@ html[data-theme="light"] .lux-text {
   animation-direction: reverse;
 }
 
-/* ---------------------------------------------------------------------------
- * Farsi (fa) typography: self-hosted Estedad (SIL OFL 1.1) wired through
- * next/font/local in app/layout.tsx. Wide letter-spacing breaks the
- * connected Arabic script, so it is normalized inside the Farsi tree;
- * elements marked .latin (wordmark, Latin model names) keep their tracking.
- * ------------------------------------------------------------------------- */
+/* --- 05. Type scale ------------------------------------------------------- */
+/* One scale for every page. Display faces run in weight 300 with slightly
+   negative tracking (the luxury signature); Farsi sizes and leading are
+   corrected centrally in section 08. */
+
+.display-xl {
+  font-size: 2.875rem;
+  line-height: 1.04;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+.display-2 {
+  font-size: 1.875rem;
+  line-height: 1.12;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+}
+
+.display-3 {
+  font-size: 1.25rem;
+  line-height: 1.25;
+  font-weight: 300;
+  letter-spacing: 0.01em;
+}
+
+@media (min-width: 768px) {
+  .display-xl {
+    font-size: 4.5rem;
+  }
+  .display-2 {
+    font-size: 2.75rem;
+  }
+  .display-3 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .display-xl {
+    font-size: 5.5rem;
+  }
+}
+
+/* Intro paragraph under a hero or section heading. */
+.lede {
+  font-size: 1rem;
+  line-height: 1.8;
+  max-width: 34em;
+  color: color-mix(in srgb, var(--color-fg) 62%, transparent);
+}
+
+@media (min-width: 768px) {
+  .lede {
+    font-size: 1.0625rem;
+  }
+}
+
+/* Standard running paragraph. */
+.body-text {
+  font-size: 0.9375rem;
+  line-height: 1.8;
+  color: color-mix(in srgb, var(--color-fg) 58%, transparent);
+}
+
+@media (min-width: 768px) {
+  .body-text {
+    font-size: 1rem;
+  }
+}
+
+/* Quiet footnote / legal line. */
+.note-text {
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: color-mix(in srgb, var(--color-fg) 45%, transparent);
+}
+
+/* --- 06. Section rhythm --------------------------------------------------- */
+/* Two paddings only: generous for feature sections, tight for bands
+   (stats, timelines, note rows). Sections stack with border-t. */
+
+.section {
+  padding-block: 5.5rem;
+}
+
+.section-sm {
+  padding-block: 4rem;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-block: 8.5rem;
+  }
+  .section-sm {
+    padding-block: 5.5rem;
+  }
+}
+
+/* Standard header block that opens a section: micro-label, display
+   heading, optional lede, all with fixed internal spacing. */
+.section-head {
+  max-width: 46rem;
+  margin-block-end: 3.25rem;
+}
+
+@media (min-width: 768px) {
+  .section-head {
+    margin-block-end: 4.25rem;
+  }
+}
+
+/* Offset that clears the fixed site header on inner pages. */
+.page-top {
+  padding-top: 7rem;
+}
+
+@media (min-width: 768px) {
+  .page-top {
+    padding-top: 9rem;
+  }
+}
+
+/* --- 07. Components ------------------------------------------------------- */
+
+/* Framed media / content card. Hover raises the border to champagne. */
+.card {
+  border: 1px solid var(--color-line);
+  background: var(--color-panel);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.card:hover {
+  border-color: color-mix(in srgb, var(--color-accent) 45%, transparent);
+  box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.55);
+}
+
+/* Small-caps navigation link with optional arrow glyph. */
+.link-caps {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-fg) 62%, transparent);
+  transition: color 0.2s ease;
+}
+
+.link-caps:hover {
+  color: var(--color-accent);
+}
+
+/* Definition rows: technical specifications, price lists, contact facts. */
+.spec-list > * {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 1.125rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.spec-list > *:first-child {
+  border-top: 1px solid var(--color-line);
+}
+
+.spec-term {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-fg) 42%, transparent);
+  flex-shrink: 0;
+}
+
+.spec-value {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-fg);
+  text-align: end;
+}
+
+/* Statistic blocks (annual band on the home page). */
+.stat-value {
+  font-size: 2.25rem;
+  line-height: 1.1;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+}
+
+.stat-label {
+  margin-top: 0.875rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-fg) 42%, transparent);
+}
+
+@media (min-width: 768px) {
+  .stat-value {
+    font-size: 3rem;
+  }
+}
+
+/* Figure caption under gallery and craft imagery. */
+.figure-caption {
+  margin-top: 1rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-fg) 40%, transparent);
+}
+
+/* Timeline / milestone year figures. */
+.year-figure {
+  font-size: 1.875rem;
+  line-height: 1.1;
+  font-weight: 300;
+  color: var(--color-accent);
+}
+
+@media (min-width: 768px) {
+  .year-figure {
+    font-size: 2.375rem;
+  }
+}
+
+/* --- 08. Farsi typography ------------------------------------------------- */
+/* Self-hosted Estedad (SIL OFL 1.1) wired through next/font/local in
+   app/layout.tsx. Wide letter-spacing breaks the connected Arabic script,
+   so it is normalized inside the Farsi tree; elements marked .latin
+   (wordmark, Latin model names) keep their tracking. */
+
 .font-fa {
   font-family: var(--font-estedad), "Inter", var(--font-sans);
 }
@@ -216,5 +468,79 @@ html[data-theme="light"] .lux-text {
 
 .font-fa .micro-label {
   font-size: 10px;
+  font-weight: 500;
+}
+
+/* Display sizes ease down for Estedad and gain leading, so Persian
+   headlines keep the same optical weight as the Latin ones. */
+[dir="rtl"] .display-xl {
+  font-size: 2.125rem;
+  line-height: 1.32;
+}
+
+[dir="rtl"] .display-2 {
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+
+[dir="rtl"] .display-3 {
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+[dir="rtl"] .lede,
+[dir="rtl"] .body-text {
+  line-height: 2.1;
+}
+
+@media (min-width: 768px) {
+  [dir="rtl"] .display-xl {
+    font-size: 3.25rem;
+  }
+  [dir="rtl"] .display-2 {
+    font-size: 2.125rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  [dir="rtl"] .display-xl {
+    font-size: 3.875rem;
+  }
+}
+
+[dir="rtl"] .stat-value {
+  font-size: 1.75rem;
+}
+
+@media (min-width: 768px) {
+  [dir="rtl"] .stat-value {
+    font-size: 2.25rem;
+  }
+}
+
+[dir="rtl"] .year-figure {
+  font-size: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  [dir="rtl"] .year-figure {
+    font-size: 1.875rem;
+  }
+}
+
+[dir="rtl"] .spec-list > * {
+  align-items: baseline;
+}
+
+[dir="rtl"] .spec-value {
+  text-align: start;
+}
+
+/* Letter-spaced caps are meaningless in Arabic script: captions, stats and
+   terms settle at a comfortable reading size instead. */
+[dir="rtl"] .figure-caption,
+[dir="rtl"] .stat-label,
+[dir="rtl"] .spec-term {
+  font-size: 0.75rem;
   font-weight: 500;
 }

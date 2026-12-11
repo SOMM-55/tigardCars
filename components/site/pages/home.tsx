@@ -49,6 +49,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
 
   return (
     <>
+      {/* 01 · Hero */}
       <section className="vignette grain media-dark relative flex min-h-[100svh] items-end overflow-hidden">
         <VideoBanner src="/videos/hero-spotlight.mp4" poster={HERO_IMAGE} />
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-ink/25" />
@@ -60,11 +61,9 @@ export async function HomePage({ locale }: { locale: Locale }) {
               as="h1"
               text={dict.home.heroTitle}
               delay={0.15}
-              className="mt-6 max-w-4xl text-5xl font-light leading-[0.98] tracking-tight text-fg md:text-8xl rtl:text-4xl rtl:md:text-7xl"
+              className="display-xl mt-6 max-w-4xl text-fg"
             />
-            <p className="mt-7 max-w-xl text-base leading-relaxed text-fg/70 md:text-lg">
-              {dict.home.heroSub}
-            </p>
+            <p className="lede mt-6">{dict.home.heroSub}</p>
             <div className="mt-12 flex flex-wrap items-center gap-4">
               <Link href={localePath(locale, "/models")} className={buttonClass("solid")}>
                 {dict.home.heroCtaExplore}
@@ -83,6 +82,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
+      {/* 02 · Marquee */}
       <Marquee className="border-y border-fg/[0.07] bg-ink py-6" duration={42}>
         {dict.home.marquee.map((item) => (
           <span key={item} className="flex items-center gap-10">
@@ -94,21 +94,22 @@ export async function HomePage({ locale }: { locale: Locale }) {
         ))}
       </Marquee>
 
-      <section className="border-t border-line py-24 md:py-32">
+      {/* 03 · Featured collection */}
+      <section className="section">
         <div className="container-x">
           <Reveal>
             <div className="flex flex-wrap items-end justify-between gap-6">
-              <div>
+              <div className="section-head mb-0">
                 <p className="micro-label">{dict.home.collectionLabel}</p>
                 <TextReveal
                   as="h2"
                   text={dict.home.collectionTitle}
-                  className="mt-4 text-3xl font-light tracking-tight text-fg md:text-5xl rtl:text-2xl rtl:md:text-4xl"
+                  className="display-2 mt-5 text-fg"
                 />
               </div>
               <Link
                 href={localePath(locale, "/models")}
-                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-fg/60 transition-colors hover:text-accent"
+                className="link-caps shrink-0 pb-1"
               >
                 {dict.home.viewAllModels}
                 <ArrowRightIcon className="h-3.5 w-3.5 rtl:rotate-180" />
@@ -116,12 +117,12 @@ export async function HomePage({ locale }: { locale: Locale }) {
             </div>
           </Reveal>
 
-          <StaggerContainer className="mt-12 grid gap-6 md:grid-cols-2">
+          <StaggerContainer className="grid gap-6 md:grid-cols-2">
             {featured.map((vehicle) => (
               <StaggerItem key={vehicle.id}>
                 <Link
                   href={localePath(locale, `/models/${vehicle.slug}`)}
-                  className="group relative block aspect-[4/3] overflow-hidden border border-line"
+                  className="card group relative block aspect-[4/3] overflow-hidden"
                 >
                   <img
                     src={vehicle.heroImage}
@@ -131,23 +132,21 @@ export async function HomePage({ locale }: { locale: Locale }) {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/40 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-accent">
-                      {categoryLabel(vehicle.category, locale)}
-                    </p>
+                    <p className="micro-label">{categoryLabel(vehicle.category, locale)}</p>
                     <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
                       <div>
-                        <h3 className="text-2xl font-light tracking-wide text-fg md:text-3xl rtl:md:text-2xl">
+                        <h3 className="display-3 text-fg">
                           {vehicleName(vehicle, locale)}
                         </h3>
-                        <p className="mt-2 text-sm text-fg/60">
+                        <p className="note-text mt-2">
                           {vehicleTagline(vehicle, locale)}
                         </p>
                       </div>
-                      <div className="flex items-center gap-5">
-                        <p className="text-lg font-medium text-accent">
+                      <div className="flex items-center gap-6">
+                        <p className="text-base font-medium text-accent">
                           {formatPriceLocale(vehicle.price, locale)}
                         </p>
-                        <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-fg/80 transition-colors group-hover:text-accent">
+                        <span className="link-caps group-hover:text-accent">
                           {dict.home.explore}
                           <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-300 rtl:rotate-180 group-hover:ltr:translate-x-1 group-hover:rtl:-translate-x-1" />
                         </span>
@@ -161,38 +160,38 @@ export async function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section className="border-t border-line bg-panel py-16 md:py-20">
-        <div className="container-x grid grid-cols-2 gap-10 md:grid-cols-4">
+      {/* 04 · Stats */}
+      <section className="section-sm border-t border-line bg-panel">
+        <div className="container-x grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4">
           {dict.home.stats.map((stat, index) => (
             <Reveal key={stat.label} delay={index * 0.08}>
               <div className="border-l border-line pl-6 rtl:border-0 rtl:border-r rtl:pr-6 rtl:pl-0">
-                <p className="lux-text text-4xl font-light tracking-tight md:text-5xl rtl:text-3xl rtl:md:text-4xl">
+                <p className="stat-value lux-text text-fg">
                   <CountUp value={stat.value} suffix={stat.suffix} locale={locale} />
                 </p>
-                <p className="mt-3 text-[11px] uppercase tracking-[0.2em] text-fg/40">
-                  {stat.label}
-                </p>
+                <p className="stat-label">{stat.label}</p>
               </div>
             </Reveal>
           ))}
         </div>
       </section>
 
-      <section className="border-t border-line py-24 md:py-32">
+      {/* 05 · Lineup */}
+      <section className="section border-t border-line">
         <div className="container-x">
           <Reveal>
             <div className="flex flex-wrap items-end justify-between gap-6">
-              <div>
+              <div className="section-head mb-0">
                 <p className="micro-label">{dict.home.lineupLabel}</p>
                 <TextReveal
                   as="h2"
                   text={dict.home.lineupTitle}
-                  className="mt-4 text-3xl font-light tracking-tight text-fg md:text-5xl rtl:text-2xl rtl:md:text-4xl"
+                  className="display-2 mt-5 text-fg"
                 />
               </div>
               <Link
                 href={localePath(locale, "/models")}
-                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-fg/60 transition-colors hover:text-accent"
+                className="link-caps shrink-0 pb-1"
               >
                 {dict.home.viewAllModels}
                 <ArrowRightIcon className="h-3.5 w-3.5 rtl:rotate-180" />
@@ -200,7 +199,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
             </div>
           </Reveal>
 
-          <StaggerContainer className="no-scrollbar -mx-6 mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-2 lg:mx-0 lg:px-0">
+          <StaggerContainer className="no-scrollbar -mx-6 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-2 lg:mx-0 lg:px-0">
             {cards.map((vehicle) => (
               <StaggerItem
                 key={vehicle.slug}
@@ -213,26 +212,24 @@ export async function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section className="border-t border-line py-24 md:py-32">
+      {/* 06 · Price preview */}
+      <section className="section border-t border-line">
         <div className="container-x">
           <Reveal>
-            <div>
+            <div className="section-head">
               <p className="micro-label">{dict.prices.label}</p>
               <TextReveal
                 as="h2"
                 text={dict.prices.homeTitle}
-                className="mt-4 text-3xl font-light tracking-tight text-fg md:text-4xl rtl:text-2xl rtl:md:text-3xl"
+                className="display-2 mt-5 text-fg"
               />
-              <p className="mt-3 text-sm text-fg/40">{dict.prices.updated}</p>
+              <p className="note-text mt-4">{dict.prices.updated}</p>
             </div>
           </Reveal>
-          <Reveal delay={0.1} className="mt-12">
-            <div className="grid gap-x-12 md:grid-cols-2">
+          <Reveal delay={0.1}>
+            <div className="spec-list">
               {lineup.map((vehicle) => (
-                <div
-                  key={vehicle.id}
-                  className="flex items-baseline justify-between border-b border-line py-3"
-                >
+                <div key={vehicle.id}>
                   <p className="text-sm font-medium text-fg md:text-base">
                     {locale === "fa" ? vehicle.nameFa ?? vehicle.name : vehicle.name}
                   </p>
@@ -244,7 +241,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
             </div>
             <Link
               href={localePath(locale, "/prices")}
-              className="mt-8 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-fg/60 transition-colors hover:text-accent"
+              className="link-caps mt-8"
             >
               {dict.prices.viewAll}
               <ArrowRightIcon className="h-3.5 w-3.5 rtl:rotate-180" />
@@ -254,7 +251,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
               href="/price.html"
               target="_blank"
               rel="noopener"
-              className="mt-3 block text-sm text-fg/40 transition-colors hover:text-accent"
+              className="note-text mt-4 block transition-colors hover:text-accent"
             >
               {dict.home.proformaLink}
             </a>
@@ -262,10 +259,11 @@ export async function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section className="border-t border-line py-24 md:py-32">
+      {/* 07 · The Tigard standard */}
+      <section className="section border-t border-line">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <ImageReveal>
-            <Parallax className="overflow-hidden border border-line">
+            <Parallax className="card overflow-hidden">
               <img
                 src={CLAY_IMAGE}
                 alt={dict.brand.clayAlt}
@@ -279,17 +277,13 @@ export async function HomePage({ locale }: { locale: Locale }) {
             <TextReveal
               as="h2"
               text={dict.home.designTitle}
-              className="mt-4 text-3xl font-light tracking-tight text-fg md:text-5xl rtl:text-2xl rtl:md:text-4xl"
+              className="display-2 mt-5 text-fg"
             />
-            <p className="mt-6 max-w-lg text-base leading-relaxed text-fg/60">
-              {dict.home.designP1}
-            </p>
-            <p className="mt-4 max-w-lg text-base leading-relaxed text-fg/60">
-              {dict.home.designP2}
-            </p>
+            <p className="body-text mt-6">{dict.home.designP1}</p>
+            <p className="body-text mt-4">{dict.home.designP2}</p>
             <Link
               href={localePath(locale, "/brand")}
-              className="mt-8 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-accent transition-colors hover:text-fg"
+              className="link-caps mt-8 text-accent hover:text-fg"
             >
               {dict.home.designCta}
               <ArrowRightIcon className="h-3.5 w-3.5 rtl:rotate-180" />
@@ -298,26 +292,25 @@ export async function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section className="border-t border-line py-24 md:py-32">
+      {/* 08 · Interiors */}
+      <section className="section border-t border-line">
         <div className="container-x">
           <Reveal>
-            <div className="max-w-2xl">
+            <div className="section-head">
               <p className="micro-label">{dict.home.interiorsLabel}</p>
               <TextReveal
                 as="h2"
                 text={dict.home.interiorsTitle}
-                className="mt-4 text-3xl font-light tracking-tight text-fg md:text-5xl rtl:text-2xl rtl:md:text-4xl"
+                className="display-2 mt-5 text-fg"
               />
-              <p className="mt-6 text-base leading-relaxed text-fg/60">
-                {dict.home.interiorsSub}
-              </p>
+              <p className="lede mt-5">{dict.home.interiorsSub}</p>
             </div>
           </Reveal>
-          <StaggerContainer className="mt-12 grid gap-5 md:grid-cols-3">
+          <StaggerContainer className="grid gap-6 md:grid-cols-3">
             {dict.home.interiors.map((image) => (
               <StaggerItem key={image.src}>
                 <figure className="group">
-                  <div className="overflow-hidden border border-line">
+                  <div className="card overflow-hidden">
                     <img
                       src={image.src}
                       alt={image.alt}
@@ -325,7 +318,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
                       className="aspect-[3/4] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     />
                   </div>
-                  <figcaption className="mt-4 text-[11px] uppercase tracking-[0.25em] text-fg/40">
+                  <figcaption className="figure-caption">
                     {image.caption}
                   </figcaption>
                 </figure>
@@ -335,10 +328,11 @@ export async function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section className="pb-24 pt-4 md:pb-32">
+      {/* 09 · Test drive CTA */}
+      <section className="section-sm">
         <div className="container-x">
           <Reveal>
-            <div className="media-dark relative overflow-hidden border border-line">
+            <div className="media-dark vignette relative overflow-hidden border border-line">
               <VideoBanner src="/videos/highway-sunset.mp4" poster={HIGHWAY_POSTER} />
               <div className="absolute inset-0 bg-ink/60" />
               <div className="relative px-6 py-16 text-center md:py-24">
@@ -346,11 +340,9 @@ export async function HomePage({ locale }: { locale: Locale }) {
                 <TextReveal
                   as="h2"
                   text={dict.home.ctaTitle}
-                  className="mt-4 text-3xl font-light tracking-tight text-fg md:text-5xl rtl:text-2xl rtl:md:text-4xl"
+                  className="display-2 mt-5 text-fg"
                 />
-                <p className="mx-auto mt-6 max-w-md text-base leading-relaxed text-fg/60">
-                  {dict.home.ctaSub}
-                </p>
+                <p className="lede mx-auto mt-5">{dict.home.ctaSub}</p>
                 <Link
                   href={localePath(locale, "/test-drive")}
                   className={buttonClass("solid", "md", "mt-10")}

@@ -48,7 +48,7 @@ const en = {
     heroLabel: "Tigard Cars · Tehran",
     heroTitle: "The premium cars of Iran, under one roof.",
     heroSub:
-      "Tigard Cars gathers the high-class vehicles actually offered in the Iranian market — Lucano, Fownix, Haval, GAC and KMC — in a single showroom on Valiasr Street. Verified specifications, transparent guide prices and a pre-delivery inspection on every car.",
+      "Lucano, Fownix, Haval, GAC and KMC — the premium marques of the Iranian market, presented in one showroom on Valiasr Street. Verified specifications. Transparent guide prices. A 120-point inspection with every delivery.",
     heroCtaExplore: "Explore the lineup",
     heroCtaBook: "Book a test drive",
     heroCtaPrices: "View the price list",
@@ -58,9 +58,9 @@ const en = {
     proformaLink: "Website development proforma",
     explore: "Explore",
     stats: [
-      { value: 12, suffix: "", label: "Years in the Iranian market" },
-      { value: 7, suffix: "", label: "Models in the current lineup" },
-      { value: 120, suffix: "", label: "Inspection points before every delivery" },
+      { value: 12, suffix: "", label: "Years in the market" },
+      { value: 7, suffix: "", label: "Models in the lineup" },
+      { value: 120, suffix: "", label: "Inspection points per car" },
       { value: 100, suffix: "%", label: "Genuine parts and factory warranty" },
     ],
     lineupLabel: "The lineup",
@@ -68,14 +68,14 @@ const en = {
     designLabel: "The Tigard Standard",
     designTitle: "Every car is inspected before it reaches the floor.",
     designP1:
-      "Each vehicle is imported through official channels, registered, and passed through a 120-point pre-delivery inspection covering the powertrain, chassis, electronics and trim. The report is handed over with the keys.",
+      "Each car is imported through official channels, registered in our name and inspected across 120 points — powertrain, chassis, electronics, trim. The signed report is handed over with the keys.",
     designP2:
-      "Our after-sales workshop on the same site is run by factory-trained technicians and keeps genuine parts in stock, so warranty and service continue long after the sale.",
+      "The workshop behind the showroom is ours: factory-trained technicians, genuine parts in stock, warranty honoured on site.",
     designCta: "About Tigard Cars",
     interiorsLabel: "Inside the cars",
     interiorsTitle: "Photographed in our own showroom.",
     interiorsSub:
-      "No catalogue renders: every interior photograph is taken in the Valiasr showroom, of the same car you would take delivery of.",
+      "Every photograph is taken in the Valiasr showroom — of the car you would take delivery of.",
     interiors: [
       {
         src: "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/94396549662f.jpg",
@@ -96,7 +96,7 @@ const en = {
     ctaLabel: "Test drive",
     ctaTitle: "Drive before you decide.",
     ctaSub:
-      "A ninety-minute test drive with a product specialist, on a route you choose within Tehran. Book online or by phone.",
+      "Ninety minutes with a product specialist, on a route of your choosing within Tehran. Book online or by phone.",
     ctaButton: "Book a test drive",
     marquee: [
       "Lucano",
@@ -115,7 +115,7 @@ const en = {
     label: "The lineup",
     title: "The complete lineup.",
     sub:
-      "Filter by class. Every listing states the guide price, availability and delivery terms — with no fees added at the counter.",
+      "Every listing states its guide price and delivery terms. No fees added at the counter.",
     filterAll: "All",
     filterAria: "Filter by category",
     noResults: "There are no models in this class at the moment.",
@@ -128,7 +128,7 @@ const en = {
     backToAllModels: "All models",
     from: "Guide price",
     priceGuideNote:
-      "Guide price based on advertised Iranian market prices (December 2026); daily rates vary. The final quotation is confirmed at the showroom.",
+      "Guide price, based on Iranian market listings, December 2026. Daily rates vary; the final quotation is confirmed at the showroom.",
     bookTestDrive: "Book a test drive",
     requestInformation: "Request information",
     storyLabel: "About this model",
@@ -154,17 +154,17 @@ const en = {
     heroLabel: "About Us",
     heroTitle: "A specialist in the premium cars of Iran.",
     heroSub:
-      "Tigard Cars has sold and serviced the premium cars of the Iranian market from its showroom on Valiasr Street, Tehran, since 2014.",
+      "The premium cars of the Iranian market, sold and serviced from Valiasr Street, Tehran, since 2014.",
     heritageAlt: "Tehran skyline with Milad Tower at night",
     heritageCaption: "Pictured: Tehran at night, the city we have worked in since 2014.",
     storyLabel: "The story",
     storyTitle: "A dealership of the same standard.",
     storyP1:
-      "Tigard Cars opened in Tehran in 2014 with a clear position: the premium cars of the Iranian market deserve a dealership of the same standard. Today the Valiasr showroom brings Lucano, Fownix, Haval, GAC and KMC side by side — each car inspected, priced transparently and supported after the sale.",
+      "Tigard Cars opened in Tehran in 2014 with one position: the premium cars of Iran deserve a dealership of the same standard. The Valiasr showroom now presents Lucano, Fownix, Haval, GAC and KMC side by side.",
     storyP2:
       "We are a dealership, not a broker: the car you see is a car we own, the price we publish is the price you pay, and the workshop behind the showroom is ours.",
     storyP3:
-      "What we promise in the showroom is what we honour in the workshop: one team, one building, one standard.",
+      "One team. One building. One standard.",
     milestonesLabel: "Milestones",
     timeline: [
       {
@@ -201,14 +201,14 @@ const en = {
     designLabel: "The standard",
     designTitle: "One company, from test drive to service.",
     designP1:
-      "Every vehicle is imported through official channels, registered in our own name, and passed through the same 120-point inspection before it goes on the floor. The report is signed, dated and handed over with the keys.",
+      "Official imports, registration in our name, and a signed 120-point inspection report with every car — before it reaches the floor.",
     designP2:
-      "The workshop behind the showroom is ours as well: factory-trained technicians, genuine parts in stock and warranty work carried out on site, so responsibility never passes to a third party.",
+      "The workshop is ours: factory-trained technicians, genuine parts in stock, warranty work on site. Responsibility never passes to a third party.",
     clayAlt: "A premium crossover on a cold test route",
     craftLabel: "The standard in practice",
     craftTitle: "Three commitments behind every car.",
     craftSub:
-      "A written inspection report with every delivery, a factory warranty in force from the day of registration, and a parts counter in the same building.",
+      "A written inspection report with every delivery. A factory warranty from the day of registration. A parts counter in the same building.",
     craft: [
       {
         src: "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/94396549662f.jpg",
@@ -234,7 +234,7 @@ const en = {
     label: "Test drive",
     title: "Book your test drive.",
     sub:
-      "Choose a model and a time slot; our specialist confirms by phone within one business day. All drives leave from the Valiasr showroom.",
+      "Choose a model and a time slot. A specialist confirms by phone within one business day; every drive departs from the Valiasr showroom.",
     steps: [
       "Choose your model",
       "Pick a time slot",
@@ -245,7 +245,7 @@ const en = {
     label: "Contact",
     title: "Contact Tigard Cars.",
     sub:
-      "Sales, financing and service enquiries are answered within one business day, in Persian or English.",
+      "Sales, financing and service — answered within one business day, in Persian or English.",
     hqLabel: "Showroom",
     phoneLabel: "Phone",
     emailLabel: "Email",
@@ -259,9 +259,9 @@ const en = {
   prices: {
     label: "Price list",
     title: "Guide prices, at a glance.",
-    sub: "Toman guide prices for the Tigard Cars lineup, including import duties and registration. Reviewed with the market and confirmed at the showroom.",
+    sub: "Toman guide prices for the lineup, import duties and registration included. Reviewed with the market; confirmed at the showroom.",
     updated: "Last reviewed: Azar 1405 — December 2026",
-    note: "Guide prices are market estimates and change with market conditions. The final quotation, including your chosen trim and options, is confirmed at the showroom.",
+    note: "Guide prices are market estimates and change with conditions. Your final quotation, with trim and options, is confirmed at the showroom.",
     colModel: "Model",
     colCategory: "Class",
     colPrice: "Guide price",
@@ -272,7 +272,7 @@ const en = {
   },
   footer: {
     about:
-      "Tigard Cars — a Tehran showroom for the premium vehicles of the Iranian market: sales, financing, genuine parts and after-sales service under one roof.",
+      "The premium vehicles of the Iranian market — sales, financing, genuine parts and service under one roof, Tehran.",
     modelsLabel: "Models",
     allModels: "All models",
     priceList: "Price list",
@@ -423,7 +423,7 @@ const fa: Dictionary = {
     heroLabel: "تیگارد کارز · تهران",
     heroTitle: "خودروهای لوکس ایران، زیر یک سقف.",
     heroSub:
-      "تیگارد کارز خودروهای رده‌بالای عرضه‌شده در بازار ایران — لوکانو، فونیکس، هاوال، گک و کی‌ام‌سی — را در نمایشگاهی در خیابان ولیعصر گرد آورده است؛ با مشخصات راستی‌آزمایی‌شده، قیمت راهنمای شفاف و بازرسی پیش از تحویل برای هر خودرو.",
+      "لوکانو، فونیکس، هاوال، گک و کی‌ام‌سی؛ برندهای لوکس بازار ایران، در نمایشگاهی واحد در خیابان ولیعصر. مشخصات راستی‌آزمایی‌شده، قیمت راهنمای شفاف و بازرسی ۱۲۰ نقطه‌ای همراه هر تحویل.",
     heroCtaExplore: "مشاهده‌ی مدل‌ها",
     heroCtaBook: "رزرو تست درایو",
     heroCtaPrices: "مشاهده‌ی لیست قیمت",
@@ -433,9 +433,9 @@ const fa: Dictionary = {
     proformaLink: "پیش‌فاکتور طراحی وب‌سایت",
     explore: "مشاهده",
     stats: [
-      { value: 12, suffix: "", label: "سال فعالیت در بازار ایران" },
-      { value: 7, suffix: "", label: "مدل در سبد فعلی" },
-      { value: 120, suffix: "", label: "نقطه‌ی بازرسی پیش از هر تحویل" },
+      { value: 12, suffix: "", label: "سال فعالیت در بازار" },
+      { value: 7, suffix: "", label: "مدل در سبد" },
+      { value: 120, suffix: "", label: "نقطه‌ی بازرسی هر خودرو" },
       { value: 100, suffix: "%", label: "قطعات اصیل و گارانتی" },
     ],
     lineupLabel: "سبد مدل‌ها",
@@ -443,14 +443,14 @@ const fa: Dictionary = {
     designLabel: "استاندارد تیگارد",
     designTitle: "هر خودرو پیش از ورود به سالن، بازرسی می‌شود.",
     designP1:
-      "هر خودرو از مجاری رسمی وارد، پلاک‌گذاری و پشتِ بازرسی ۱۲۰ نقطه‌ای قرار می‌گیرد؛ از پیشرانه و شاسی تا سیستم برق و قطعات داخلی. گزارش بازرسی همراه کلیدها تحویل داده می‌شود.",
+      "هر خودرو از مجاری رسمی وارد، به نام ما پلاک‌گذاری و در ۱۲۰ نقطه بازرسی می‌شود؛ از پیشرانه و شاسی تا برق و قطعات داخلی. گزارش امضاشده همراه کلیدها تحویل می‌شود.",
     designP2:
-      "تعمیرگاه خدمات پس از فروش در همین مجموعه با تکنسین‌های آموزش‌دیده اداره می‌شود و قطعات اصیل را موجود نگه می‌دارد تا گارانتی و خدمات، سال‌ها پس از فروش نیز ادامه یابد.",
+      "تعمیرگاه پشت نمایشگاه متعلق به خود ماست: تکنسین‌های آموزش‌دیده، قطعات اصیل موجود و اجرای گارانتی در همان مجموعه.",
     designCta: "درباره‌ی تیگارد کارز",
     interiorsLabel: "در کابین خودروها",
     interiorsTitle: "عکاسی‌شده در نمایشگاه ما.",
     interiorsSub:
-      "بدون رندرهای کاتالوگی؛ همه‌ی تصاویر داخلی در نمایشگاه ولیعصر و از همان خودرویی ثبت شده که تحویل می‌گیرید.",
+      "همه‌ی تصاویر در نمایشگاه ولیعصر ثبت شده‌اند؛ از همان خودرویی که تحویل می‌گیرید.",
     interiors: [
       {
         src: "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/94396549662f.jpg",
@@ -471,7 +471,7 @@ const fa: Dictionary = {
     ctaLabel: "تست درایو",
     ctaTitle: "پیش از تصمیم، رانندگی کنید.",
     ctaSub:
-      "تست درایو نود دقیقه‌ای همراه با کارشناس محصول، در مسیر منتخب شما در تهران؛ رزرو به‌صورت آنلاین یا تلفنی.",
+      "نود دقیقه رانندگی همراه با کارشناس محصول، در مسیر منتخب شما در تهران؛ رزرو آنلاین یا تلفنی.",
     ctaButton: "رزرو تست درایو",
     marquee: [
       "لوکانو",
@@ -490,7 +490,7 @@ const fa: Dictionary = {
     label: "سبد مدل‌ها",
     title: "سبد کامل مدل‌ها.",
     sub:
-      "بر اساس کلاس خودرو فیلتر کنید؛ هر آگهی قیمت راهنما، وضعیت موجودی و شرایط تحویل را شفاف اعلام می‌کند.",
+      "هر آگهی قیمت راهنما و شرایط تحویل را شفاف اعلام می‌کند؛ بدون هزینه‌ی اضافه در پایان معامله.",
     filterAll: "همه",
     filterAria: "فیلتر بر اساس کلاس خودرو",
     noResults: "در حال حاضر مدلی در این کلاس ارائه نشده است.",
@@ -503,7 +503,7 @@ const fa: Dictionary = {
     backToAllModels: "همه‌ی مدل‌ها",
     from: "قیمت راهنما",
     priceGuideNote:
-      "قیمت راهنما بر اساس آگهی‌های بازار ایران (آذر ۱۴۰۵) است و ممکن است با نرخ روز تفاوت داشته باشد. قیمت نهایی در نمایشگاه تأیید می‌شود.",
+      "قیمت راهنما بر اساس آگهی‌های بازار ایران، آذر ۱۴۰۵. با نرخ روز تفاوت دارد؛ قیمت نهایی در نمایشگاه تأیید می‌شود.",
     bookTestDrive: "رزرو تست درایو",
     requestInformation: "درخواست اطلاعات",
     storyLabel: "درباره‌ی این مدل",
@@ -529,17 +529,17 @@ const fa: Dictionary = {
     heroLabel: "درباره‌ی ما",
     heroTitle: "متخصص خودروهای لوکس بازار ایران.",
     heroSub:
-      "تیگارد کارز از سال ۱۳۹۳ فروش و خدمات پس از فروش خودروهای لوکس بازار ایران را از نمایشگاه خود در خیابان ولیعصر تهران انجام می‌دهد.",
+      "خودروهای لوکس بازار ایران؛ فروش و خدمات پس از فروش از خیابان ولیعصر تهران، از سال ۱۳۹۳.",
     heritageAlt: "افق تهران با برج میلاد در شب",
     heritageCaption: "در تصویر: تهران در شب؛ شهری که از سال ۱۳۹۳ در آن کار می‌کنیم.",
     storyLabel: "درباره‌ی تیگارد",
     storyTitle: "یک نمایشگاه، یک استاندارد، از سال ۱۳۹۳.",
     storyP1:
-      "تیگارد کارز در سال ۲۰۱۴ در تهران آغاز به کار کرد با یک موضع روشن: خودروهای لوکس بازار ایران، نمایندگی هم‌سطح خود را می‌خواهند. امروز نمایشگاه ولیعصر، لوکانو، فونیکس، هاوال، گک و کی‌ام‌سی را کنار هم گرد آورده است؛ هر خودرو بازرسی‌شده، با قیمت شفاف و پشتیبانی پس از فروش.",
+      "تیگارد کارز در سال ۱۳۹۳ در تهران آغاز کرد با یک موضع: خودروهای لوکس ایران، نمایندگی هم‌سطح خود را می‌خواهند. امروز نمایشگاه ولیعصر، لوکانو، فونیکس، هاوال، گک و کی‌ام‌سی را کنار هم ارائه می‌کند.",
     storyP2:
       "ما نمایندگی‌ایم، نه دلال: خودرویی که می‌بینید مال ماست، قیمتی که اعلام می‌کنیم همان است که می‌پردازید و تعمیرگاهِ پشت نمایشگاه، تعمیرگاه خود ماست.",
     storyP3:
-      "آنچه در نمایشگاه قول می‌دهیم در تعمیرگاه هم اجرا می‌کنیم: یک تیم، یک ساختمان، یک استاندارد.",
+      "یک تیم. یک ساختمان. یک استاندارد.",
     milestonesLabel: "نقاط عطف",
     timeline: [
       {
@@ -576,14 +576,14 @@ const fa: Dictionary = {
     designLabel: "استاندارد ما",
     designTitle: "از تست درایو تا خدمات، یک شرکت.",
     designP1:
-      "هر خودرو از مجاری رسمی وارد، به نام خود ما پلاک‌گذاری و پیش از نمایش، همان بازرسی ۱۲۰ نقطه‌ای را پشت سر می‌گذارد؛ گزارش بازرسی امضاشده و تاریخ‌خورده همراه کلیدها تحویل داده می‌شود.",
+      "واردات رسمی، پلاک‌گذاری به نام ما و گزارش بازرسی امضاشده‌ی ۱۲۰ نقطه‌ای؛ همه پیش از نمایش خودرو.",
     designP2:
-      "تعمیرگاه پشت نمایشگاه نیز متعلق به خود ماست: تکنسین‌های آموزش‌دیده، قطعات اصیل موجود و خدمات گارانتی در همان مجموعه؛ مسئولیت هرگز به طرف ثالث منتقل نمی‌شود.",
+      "تعمیرگاه ماست: تکنسین‌های آموزش‌دیده، قطعات اصیل موجود و خدمات گارانتی در همان مجموعه؛ مسئولیت هرگز به طرف ثالث منتقل نمی‌شود.",
     clayAlt: "کراس‌اوور لوکس در مسیر تست سرد",
     craftLabel: "استاندارد در عمل",
     craftTitle: "سه تعهد پشت هر خودرو.",
     craftSub:
-      "گزارش بازرسی کتبی همراه هر تحویل، گارانتی شرکتی معتبر از روز پلاک‌گذاری و قطعات اصیل در همان ساختمان.",
+      "گزارش بازرسی کتبی همراه هر تحویل. گارانتی شرکتی از روز پلاک‌گذاری. قطعات اصیل در همان ساختمان.",
     craft: [
       {
         src: "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/94396549662f.jpg",
@@ -608,7 +608,7 @@ const fa: Dictionary = {
   testDrive: {
     label: "تست درایو",
     title: "رزرو تست درایو.",
-    sub: "مدل و بازه‌ی زمانی را انتخاب کنید؛ کارشناس ما حداکثر تا یک روز کاری برای تأیید تماس می‌گیرد. حرکت همه‌ی تست‌ها از نمایشگاه ولیعصر است.",
+    sub: "مدل و بازه‌ی زمانی را انتخاب کنید. کارشناس ما تا یک روز کاری برای تأیید تماس می‌گیرد؛ حرکت همه‌ی تست‌ها از نمایشگاه ولیعصر است.",
     steps: [
       "انتخاب مدل",
       "انتخاب بازه‌ی زمانی",
@@ -618,7 +618,7 @@ const fa: Dictionary = {
   contact: {
     label: "تماس",
     title: "ارتباط با تیگارد کارز.",
-    sub: "پاسخگویی به درخواست‌های فروش، تسهیلات و خدمات حداکثر تا یک روز کاری، به فارسی یا انگلیسی.",
+    sub: "فروش، تسهیلات و خدمات؛ پاسخ حداکثر تا یک روز کاری، به فارسی یا انگلیسی.",
     hqLabel: "نمایشگاه",
     phoneLabel: "تلفن",
     emailLabel: "ایمیل",
@@ -632,9 +632,9 @@ const fa: Dictionary = {
   prices: {
     label: "قیمت‌ها",
     title: "قیمت راهنما در یک نگاه.",
-    sub: "قیمت راهنما به تومان برای خودروهای تیگارد کارز، شامل عوارض واردات و پلاک‌گذاری؛ به‌تناسب بازار بازبینی و در نمایشگاه تأیید نهایی می‌شود.",
+    sub: "قیمت راهنما به تومان برای خودروهای تیگارد کارز، با احتساب عوارض واردات و پلاک‌گذاری. بازبینی هم‌گام با بازار؛ تأیید نهایی در نمایشگاه.",
     updated: "آخرین بازبینی: آذر ۱۴۰۵ — دسامبر ۲۰۲۶",
-    note: "قیمت‌های راهنما برآوردی و تابع شرایط بازار است؛ قیمت نهایی همراه مشخصات و آپشن‌های منتخب شما در نمایشگاه تأیید می‌شود.",
+    note: "قیمت‌های راهنما برآوردی و تابع شرایط بازار است. قیمت نهایی با مشخصات و آپشن‌های منتخب شما در نمایشگاه تأیید می‌شود.",
     colModel: "مدل",
     colCategory: "کلاس",
     colPrice: "قیمت راهنما",
@@ -645,7 +645,7 @@ const fa: Dictionary = {
   },
   footer: {
     about:
-      "تیگارد کارز؛ نمایشگاه خودروهای لوکس بازار ایران در تهران: فروش، تسهیلات، قطعات اصیل و خدمات پس از فروش، همه زیر یک سقف.",
+      "خودروهای لوکس بازار ایران؛ فروش، تسهیلات، قطعات اصیل و خدمات پس از فروش، زیر یک سقف در تهران.",
     modelsLabel: "مدل‌ها",
     allModels: "همه‌ی مدل‌ها",
     priceList: "قیمت‌ها",

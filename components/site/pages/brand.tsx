@@ -32,37 +32,35 @@ export function BrandPage({ locale }: { locale: Locale }) {
               as="h1"
               text={dict.brand.heroTitle}
               delay={0.15}
-              className="mt-5 max-w-3xl text-4xl font-light leading-[1.02] tracking-tight text-fg md:text-6xl rtl:text-3xl rtl:md:text-5xl"
+              className="display-xl mt-6 max-w-3xl text-fg"
             />
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-fg/70 md:text-lg">
-              {dict.brand.heroSub}
-            </p>
-            <p className="mt-8 text-[11px] uppercase tracking-[0.25em] text-fg/40">
-              {dict.brand.heritageCaption}
-            </p>
+            <p className="lede mt-6">{dict.brand.heroSub}</p>
+            <p className="note-text mt-8">{dict.brand.heritageCaption}</p>
           </HeroIntro>
         </div>
       </section>
 
-      <section className="border-t border-line py-24 md:py-32">
+      <section className="section border-t border-line">
         <div className="container-x grid gap-16 lg:grid-cols-[1fr_1.4fr] lg:gap-24">
           <Reveal>
             <p className="micro-label">{dict.brand.storyLabel}</p>
-            <h2 className="mt-4 text-3xl font-light tracking-tight text-fg md:text-4xl rtl:text-2xl rtl:md:text-3xl">
-              {dict.brand.storyTitle}
-            </h2>
+            <TextReveal
+              as="h2"
+              text={dict.brand.storyTitle}
+              className="display-2 mt-5 text-fg"
+            />
           </Reveal>
           <Reveal delay={0.1}>
-            <div className="max-w-2xl space-y-6 text-base leading-relaxed text-fg/60">
-              <p>{dict.brand.storyP1}</p>
-              <p>{dict.brand.storyP2}</p>
-              <p>{dict.brand.storyP3}</p>
+            <div className="max-w-2xl space-y-6">
+              <p className="body-text">{dict.brand.storyP1}</p>
+              <p className="body-text">{dict.brand.storyP2}</p>
+              <p className="body-text">{dict.brand.storyP3}</p>
             </div>
           </Reveal>
         </div>
       </section>
 
-      <section className="border-t border-line bg-panel py-16 md:py-20">
+      <section className="section-sm border-t border-line bg-panel">
         <div className="container-x">
           <Reveal>
             <p className="micro-label">{dict.brand.milestonesLabel}</p>
@@ -71,7 +69,7 @@ export function BrandPage({ locale }: { locale: Locale }) {
             {dict.brand.timeline.map((entry) => (
               <StaggerItem key={entry.year}>
                 <div className="border-l border-line pl-6 rtl:border-0 rtl:border-r rtl:pr-6 rtl:pl-0">
-                  <p className="text-3xl font-light tracking-tight text-accent rtl:text-2xl">
+                  <p className="year-figure">
                     {locale === "fa"
                       ? entry.year.replace(/[0-9]/g, (d) =>
                           "۰۱۲۳۴۵۶۷۸۹"[Number(d)]
@@ -79,7 +77,7 @@ export function BrandPage({ locale }: { locale: Locale }) {
                       : entry.year}
                   </p>
                   <p className="mt-3 text-sm font-medium text-fg">{entry.title}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-fg/55">{entry.text}</p>
+                  <p className="body-text mt-2">{entry.text}</p>
                 </div>
               </StaggerItem>
             ))}
@@ -87,24 +85,22 @@ export function BrandPage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section className="border-t border-line py-24 md:py-32">
+      <section className="section border-t border-line">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div className="order-2 lg:order-1">
             <Reveal>
               <p className="micro-label">{dict.brand.designLabel}</p>
-              <h2 className="mt-4 text-3xl font-light tracking-tight text-fg md:text-4xl rtl:text-2xl rtl:md:text-3xl">
-                {dict.brand.designTitle}
-              </h2>
-              <p className="mt-6 max-w-lg text-base leading-relaxed text-fg/60">
-                {dict.brand.designP1}
-              </p>
-              <p className="mt-4 max-w-lg text-base leading-relaxed text-fg/60">
-                {dict.brand.designP2}
-              </p>
+              <TextReveal
+                as="h2"
+                text={dict.brand.designTitle}
+                className="display-2 mt-5 text-fg"
+              />
+              <p className="body-text mt-6">{dict.brand.designP1}</p>
+              <p className="body-text mt-4">{dict.brand.designP2}</p>
             </Reveal>
           </div>
           <ImageReveal className="order-1 lg:order-2">
-            <Parallax className="overflow-hidden border border-line">
+            <Parallax className="card overflow-hidden">
               <img
                 src={CLAY_IMAGE}
                 alt={dict.brand.clayAlt}
@@ -116,24 +112,24 @@ export function BrandPage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section className="border-t border-line py-24 md:py-32">
+      <section className="section border-t border-line">
         <div className="container-x">
           <Reveal>
-            <div className="max-w-2xl">
+            <div className="section-head">
               <p className="micro-label">{dict.brand.craftLabel}</p>
-              <h2 className="mt-4 text-3xl font-light tracking-tight text-fg md:text-5xl rtl:text-2xl rtl:md:text-4xl">
-                {dict.brand.craftTitle}
-              </h2>
-              <p className="mt-6 text-base leading-relaxed text-fg/60">
-                {dict.brand.craftSub}
-              </p>
+              <TextReveal
+                as="h2"
+                text={dict.brand.craftTitle}
+                className="display-2 mt-5 text-fg"
+              />
+              <p className="lede mt-5">{dict.brand.craftSub}</p>
             </div>
           </Reveal>
-          <StaggerContainer className="mt-12 grid gap-5 md:grid-cols-3">
+          <StaggerContainer className="grid gap-6 md:grid-cols-3">
             {dict.brand.craft.map((image) => (
               <StaggerItem key={image.src}>
                 <figure className="group">
-                  <div className="overflow-hidden border border-line">
+                  <div className="card overflow-hidden">
                     <img
                       src={image.src}
                       alt={image.alt}
@@ -141,7 +137,7 @@ export function BrandPage({ locale }: { locale: Locale }) {
                       className="aspect-[3/4] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     />
                   </div>
-                  <figcaption className="mt-4 text-[11px] uppercase tracking-[0.25em] text-fg/40">
+                  <figcaption className="figure-caption">
                     {image.caption}
                   </figcaption>
                 </figure>
@@ -151,14 +147,16 @@ export function BrandPage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section className="pb-24 pt-4 md:pb-32">
+      <section className="section-sm">
         <div className="container-x">
           <Reveal>
-            <div className="border border-line bg-panel px-6 py-16 text-center md:py-20">
+            <div className="card px-6 py-16 text-center md:py-20">
               <p className="micro-label">{dict.brand.ctaLabel}</p>
-              <h2 className="mt-4 text-3xl font-light tracking-tight text-fg md:text-4xl rtl:text-2xl rtl:md:text-3xl">
-                {dict.brand.ctaTitle}
-              </h2>
+              <TextReveal
+                as="h2"
+                text={dict.brand.ctaTitle}
+                className="display-2 mt-5 text-fg"
+              />
               <Link
                 href={localePath(locale, "/models")}
                 className={buttonClass("solid", "md", "mt-8")}

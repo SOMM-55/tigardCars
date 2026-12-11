@@ -19,26 +19,20 @@ export function ContactPage({ locale }: { locale: Locale }) {
   ];
 
   return (
-    <div className="pt-28 md:pt-36">
-      <section className="container-x grid gap-12 pb-24 md:pb-32 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
+    <div className="page-top">
+      <section className="container-x section-sm grid gap-12 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
         <HeroIntro>
           <p className="micro-label">{dict.contact.label}</p>
-          <h1 className="mt-5 text-4xl font-light leading-[1.05] tracking-tight text-fg md:text-5xl rtl:text-3xl rtl:md:text-4xl">
-            {dict.contact.title}
-          </h1>
-          <p className="mt-6 max-w-md text-base leading-relaxed text-fg/60">
-            {dict.contact.sub}
-          </p>
+          <h1 className="display-2 mt-6 text-fg">{dict.contact.title}</h1>
+          <p className="lede mt-5">{dict.contact.sub}</p>
           <dl className="mt-12 space-y-8">
             {entries.map((entry) => (
               <div
                 key={entry.label}
                 className="border-l border-line pl-6 rtl:border-0 rtl:border-r rtl:pr-6 rtl:pl-0"
               >
-                <dt className="text-[11px] font-semibold uppercase tracking-[0.25em] text-accent">
-                  {entry.label}
-                </dt>
-                <dd className="mt-2 space-y-1 text-sm leading-relaxed text-fg/60">
+                <dt className="spec-term text-accent">{entry.label}</dt>
+                <dd className="body-text mt-2 space-y-1">
                   {entry.lines.map((line) => (
                     <p
                       key={line}
@@ -58,7 +52,7 @@ export function ContactPage({ locale }: { locale: Locale }) {
           </dl>
         </HeroIntro>
         <Reveal delay={0.15}>
-          <div className="border border-line bg-panel p-6 md:p-8">
+          <div className="card p-6 md:p-8">
             <ContactForm locale={locale} />
           </div>
         </Reveal>

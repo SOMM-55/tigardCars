@@ -30,8 +30,8 @@ const panelVariants: Record<string, string> = {
 };
 
 const siteSizes: Record<ButtonSize, string> = {
-  sm: "px-5 py-2.5 text-[11px]",
-  md: "px-7 py-3.5 text-xs",
+  sm: "px-6 py-3 text-[11px]",
+  md: "px-9 py-4 text-xs",
 };
 
 const panelSizes: Record<ButtonSize, string> = {
@@ -49,7 +49,7 @@ export function buttonClass(
     "inline-flex select-none items-center justify-center gap-2 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/30 disabled:cursor-not-allowed disabled:opacity-50",
     isPanel
       ? "rounded-md font-medium focus-visible:ring-fg/25"
-      : "font-semibold uppercase tracking-[0.18em]",
+      : "font-semibold uppercase tracking-[0.24em]",
     isPanel ? panelVariants[variant] : siteVariants[variant],
     isPanel ? panelSizes[size] : siteSizes[size],
     className

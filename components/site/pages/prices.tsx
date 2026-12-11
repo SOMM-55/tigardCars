@@ -13,36 +13,28 @@ export async function PricesPage({ locale }: { locale: Locale }) {
   });
 
   return (
-    <div className="pt-28 md:pt-36">
-      <section className="container-x pb-24 pt-4 md:pb-32">
+    <div className="page-top">
+      <section className="container-x section-sm">
         <HeroIntro>
           <p className="micro-label">{dict.prices.label}</p>
           <TextReveal
             as="h1"
             text={dict.prices.title}
             delay={0.15}
-            className="mt-5 max-w-3xl text-4xl font-light leading-[1.05] tracking-tight text-fg md:text-5xl rtl:text-3xl rtl:md:text-4xl"
+            className="display-2 mt-6 max-w-3xl text-fg"
           />
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-fg/60">
-            {dict.prices.sub}
-          </p>
-          <p className="mt-4 text-sm text-fg/40">{dict.prices.updated}</p>
+          <p className="lede mt-5">{dict.prices.sub}</p>
+          <p className="note-text mt-4">{dict.prices.updated}</p>
         </HeroIntro>
 
-        <Reveal className="mt-16" delay={0.1}>
+        <Reveal className="mt-14" delay={0.1}>
           <div className="border-t border-line">
             <div className="hidden border-b border-line py-3 md:grid md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-8">
               <div className="flex items-baseline gap-4">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-fg/40">
-                  {dict.prices.colModel}
-                </span>
-                <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-fg/40">
-                  {dict.prices.colCategory}
-                </span>
+                <span className="spec-term">{dict.prices.colModel}</span>
+                <span className="spec-term">{dict.prices.colCategory}</span>
               </div>
-              <p className="flex text-[11px] font-semibold uppercase tracking-[0.22em] text-fg/40 md:justify-end">
-                {dict.prices.colPrice}
-              </p>
+              <p className="spec-term flex md:justify-end">{dict.prices.colPrice}</p>
             </div>
             {vehicles.map((vehicle) => {
               const name = locale === "fa" ? vehicle.nameFa ?? vehicle.name : vehicle.name;
@@ -66,9 +58,7 @@ export async function PricesPage({ locale }: { locale: Locale }) {
                       <p className="mt-1.5 text-sm leading-relaxed text-fg/50">
                         {tagline}
                       </p>
-                      <p className="mt-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-fg/40">
-                        {categoryLabel}
-                      </p>
+                      <p className="mt-2.5 spec-term">{categoryLabel}</p>
                     </div>
                     <div className="flex flex-wrap items-center gap-x-6 gap-y-3 md:justify-end">
                       <p className="text-xl font-medium text-accent rtl:text-lg">
@@ -77,13 +67,13 @@ export async function PricesPage({ locale }: { locale: Locale }) {
                       <div className="flex items-center gap-5">
                         <Link
                           href={modelHref}
-                          className="text-xs font-semibold uppercase tracking-[0.18em] text-fg/60 transition-colors hover:text-accent"
+                          className="link-caps"
                         >
                           {dict.prices.details}
                         </Link>
                         <Link
                           href={localePath(locale, `/test-drive?vehicle=${vehicle.slug}`)}
-                          className="text-xs font-semibold uppercase tracking-[0.18em] text-fg/60 transition-colors hover:text-accent"
+                          className="link-caps"
                         >
                           {dict.prices.book}
                         </Link>
@@ -96,9 +86,7 @@ export async function PricesPage({ locale }: { locale: Locale }) {
           </div>
         </Reveal>
 
-        <p className="mt-8 max-w-3xl text-sm leading-relaxed text-fg/50">
-          {dict.prices.note}
-        </p>
+        <p className="note-text mt-8 max-w-3xl">{dict.prices.note}</p>
       </section>
     </div>
   );
