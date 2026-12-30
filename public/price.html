@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>پیش‌فاکتور | OMID DEV</title>
+<title>پیش‌فاکتور پلتفرم سازمانی Tigard Cars | MEHR DEV</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -346,11 +346,21 @@ body::before {
   color: var(--text-primary);
 }
 
+.section-title h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: inherit;
+  font-weight: inherit;
+  margin: 0;
+}
+
 .section-title i {
   font-size: 15px;
   color: var(--gold);
   width: 32px;
   height: 32px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -753,7 +763,8 @@ body::before {
 .summary-row .value {
   font-weight: 600;
   color: var(--text-primary);
-  direction: ltr;
+  direction: rtl;
+  unicode-bidi: isolate;
   text-align: left;
   font-family: var(--font-fa);
 }
@@ -782,8 +793,8 @@ body::before {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  font-family: var(--font-en);
-  letter-spacing: 0.5px;
+  font-family: var(--font-fa);
+  letter-spacing: 0;
   animation: goldShimmer 3s ease-in-out infinite;
 }
 
@@ -1262,6 +1273,776 @@ body::before {
 
   .btn { padding: 8px 16px; font-size: 13px; }
 }
+
+/* ============================================================
+   TIGARD CARS ENTERPRISE ADDITIONS
+   ============================================================ */
+.items-group-header {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  margin-top: 14px;
+  background: linear-gradient(90deg, rgba(212, 168, 83, 0.08) 0%, rgba(17, 29, 51, 0.9) 100%);
+  border: 1px solid var(--gold-border);
+  border-right: 4px solid var(--gold);
+  border-radius: var(--radius-md);
+}
+.items-group-header:first-child {
+  margin-top: 0;
+}
+.items-group-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gold-light);
+}
+.items-group-subtotal {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.price-value,
+.summary-row .value,
+.payment-amount,
+.invoice-number-box {
+  font-variant-numeric: tabular-nums;
+}
+.ltr-num {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+.payment-grid {
+  grid-template-columns: repeat(4, 1fr);
+}
+.payment-amount {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.scope-note {
+  margin-top: 14px;
+  padding: 12px 16px;
+  background: rgba(212, 168, 83, 0.06);
+  border: 1px dashed var(--gold-border);
+  border-radius: var(--radius-md);
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.85;
+}
+.scope-note strong {
+  color: var(--gold-light);
+}
+.docs-ref-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+.docs-ref-chip {
+  font-size: 11px;
+  color: var(--gold-light);
+  background: rgba(212, 168, 83, 0.08);
+  border: 1px solid var(--gold-border);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+.summary-row.note-row .value {
+  color: var(--silver);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+@media (max-width: 1024px) {
+  .payment-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .items-group-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .payment-grid { grid-template-columns: 1fr; }
+}
+@media print {
+  .items-group-header {
+    background: #f3f4f6 !important;
+    border: 1px solid #d1d5db !important;
+    border-right: 4px solid #b8923f !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+  .items-group-title { color: #1a1a2e !important; }
+  .items-group-subtotal,
+  .payment-amount { color: #1a1a2e !important; }
+  .scope-note {
+    background: #f8f9fa !important;
+    border-color: #cbd5e1 !important;
+    color: #334155 !important;
+  }
+  .scope-note strong { color: #8a6a24 !important; }
+  .docs-ref-chip {
+    background: #f8f9fa !important;
+    border-color: #cbd5e1 !important;
+    color: #334155 !important;
+  }
+  .payment-grid { grid-template-columns: repeat(4, 1fr) !important; }
+}
+
+/* ============================================================
+   2-MONTH TIMELINE & MIGRATION PHASES
+   ============================================================ */
+.timeline-section {
+  margin-bottom: 36px;
+}
+.timeline-card {
+  background: var(--bg-card);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+}
+.timeline-intro {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.85;
+  margin-bottom: 18px;
+}
+.timeline-intro strong {
+  color: var(--gold-light);
+}
+.gantt-wrap {
+  background: rgba(10, 14, 26, 0.55);
+  border: 1px solid rgba(212, 168, 83, 0.16);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  overflow-x: auto;
+}
+.gantt-grid {
+  min-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.gantt-row {
+  display: grid;
+  grid-template-columns: 185px repeat(8, 1fr);
+  gap: 6px;
+  align-items: center;
+}
+.gantt-header {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold-light);
+  text-align: center;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(212, 168, 83, 0.18);
+}
+.gantt-month-row {
+  display: grid;
+  grid-template-columns: 185px repeat(2, 1fr);
+  gap: 6px;
+  margin-bottom: 2px;
+}
+.gantt-month {
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  background: rgba(212, 168, 83, 0.1);
+  border: 1px solid rgba(212, 168, 83, 0.22);
+  border-radius: 6px;
+  padding: 3px 8px;
+}
+.gantt-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  padding-left: 6px;
+}
+.gantt-bar {
+  height: 26px;
+  border-radius: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  padding: 0 8px;
+  border: 1px solid transparent;
+}
+.gantt-bar.p0 {
+  background: rgba(212, 168, 83, 0.2);
+  border-color: rgba(212, 168, 83, 0.45);
+  color: var(--gold-light);
+}
+.gantt-bar.p1 {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: rgba(96, 165, 250, 0.45);
+  color: #bfdbfe;
+}
+.gantt-bar.p2 {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: rgba(52, 211, 153, 0.45);
+  color: #a7f3d0;
+}
+.gantt-bar.cutover {
+  background: linear-gradient(135deg, rgba(212, 168, 83, 0.85), rgba(180, 130, 42, 0.9));
+  border-color: var(--gold-light);
+  color: #0a0e1a;
+}
+.gantt-bar.p3 {
+  background: rgba(168, 85, 247, 0.2);
+  border-color: rgba(192, 132, 252, 0.45);
+  color: #e9d5ff;
+}
+.phases-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+.phase-card {
+  background: rgba(17, 29, 51, 0.65);
+  border: 1px solid rgba(212, 168, 83, 0.18);
+  border-right: 4px solid var(--gold);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+.phase-card.is-cutover {
+  background: rgba(212, 168, 83, 0.08);
+  border-color: var(--gold-border);
+  border-right-width: 4px;
+}
+.phase-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.phase-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.phase-title i {
+  color: var(--gold);
+}
+.phase-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.phase-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-border);
+  color: var(--gold-light);
+  background: rgba(212, 168, 83, 0.1);
+}
+.phase-pill.gate {
+  border-color: rgba(52, 211, 153, 0.35);
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.1);
+}
+.phase-pill.cut {
+  border-color: rgba(212, 168, 83, 0.65);
+  color: #0a0e1a;
+  background: var(--gold);
+}
+.phase-body {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: 8px;
+}
+.phase-gate {
+  font-size: 11.5px;
+  color: var(--gold-light);
+  background: rgba(212, 168, 83, 0.06);
+  border: 1px dashed rgba(212, 168, 83, 0.28);
+  border-radius: 8px;
+  padding: 6px 10px;
+  line-height: 1.7;
+}
+.phase-gate strong {
+  color: var(--text-primary);
+}
+.migration-rules {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(10, 14, 26, 0.55);
+  border: 1px solid rgba(212, 168, 83, 0.2);
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.85;
+}
+.migration-rules strong {
+  color: var(--gold-light);
+}
+@media print {
+  .timeline-card {
+    background: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    padding: 14px !important;
+  }
+  .timeline-intro,
+  .phase-body,
+  .migration-rules {
+    color: #334155 !important;
+  }
+  .timeline-intro strong,
+  .phase-gate strong,
+  .migration-rules strong {
+    color: #8a6a24 !important;
+  }
+  .gantt-wrap {
+    background: #f8f9fa !important;
+    border-color: #cbd5e1 !important;
+  }
+  .gantt-grid { min-width: 0 !important; }
+  .gantt-month {
+    background: #f1f5f9 !important;
+    border-color: #cbd5e1 !important;
+    color: #1a1a2e !important;
+  }
+  .gantt-header,
+  .gantt-label,
+  .phase-title {
+    color: #1a1a2e !important;
+  }
+  .gantt-bar.p0,
+  .gantt-bar.p1,
+  .gantt-bar.p2,
+  .gantt-bar.p3 {
+    color: #1a1a2e !important;
+    border-color: #94a3b8 !important;
+  }
+  .gantt-bar.cutover {
+    background: #d4a853 !important;
+    color: #1a1a2e !important;
+  }
+  .phase-card,
+  .phase-card.is-cutover {
+    background: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    border-right: 4px solid #b8923f !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  .phase-pill,
+  .phase-pill.gate {
+    background: #f1f5f9 !important;
+    border-color: #cbd5e1 !important;
+    color: #1a1a2e !important;
+  }
+  .phase-pill.cut {
+    background: #e5c47a !important;
+    color: #1a1a2e !important;
+  }
+  .phase-gate,
+  .migration-rules {
+    background: #f8f9fa !important;
+    border-color: #cbd5e1 !important;
+    color: #334155 !important;
+  }
+}
+
+/* ============================================================
+   CLEAN LUXURY CARD LAYOUT (REFINED)
+   ============================================================ */
+.items-grid {
+  align-items: stretch;
+}
+.item-card,
+.item-card.required {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  background: linear-gradient(145deg, rgba(17, 29, 51, 0.88), rgba(12, 20, 36, 0.92));
+  border: 1px solid rgba(212, 168, 83, 0.18);
+  border-right: 3px solid var(--gold) !important;
+  border-radius: 14px;
+  cursor: default;
+  height: 100%;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+.item-card.required:hover {
+  border-color: rgba(212, 168, 83, 0.42);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(212, 168, 83, 0.12);
+  transform: translateY(-2px);
+}
+.item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(212, 168, 83, 0.12);
+}
+.item-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+.item-icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+}
+.item-icon i {
+  width: 40px;
+  height: 40px;
+  font-size: 16px;
+  border-radius: 11px;
+  background: rgba(212, 168, 83, 0.12);
+  border: 1px solid rgba(212, 168, 83, 0.28);
+}
+.item-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.5;
+  margin: 0;
+}
+.item-price {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: max-content;
+  text-align: left;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgba(212, 168, 83, 0.08);
+  border: 1px solid rgba(212, 168, 83, 0.2);
+}
+.price-value {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.25;
+  font-family: var(--font-fa);
+}
+.price-currency {
+  font-size: 10.5px;
+  color: var(--gold-light);
+  opacity: 0.85;
+  line-height: 1.2;
+}
+.item-subtitle {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin: 0;
+  flex: 1;
+}
+@media (max-width: 520px) {
+  .item-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .item-price {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 6px;
+    align-self: flex-end;
+  }
+}
+@media print {
+  .item-card,
+  .item-card.required {
+    background: #ffffff !important;
+    border: 1px solid #d1d5db !important;
+    border-right: 3px solid #b8923f !important;
+    box-shadow: none !important;
+    transform: none !important;
+    padding: 12px 14px !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  .item-top {
+    border-bottom-color: #e5e7eb !important;
+    padding-bottom: 8px !important;
+  }
+  .item-price {
+    background: #f8f9fa !important;
+    border-color: #cbd5e1 !important;
+  }
+  .price-value {
+    -webkit-text-fill-color: #1a1a2e !important;
+    color: #1a1a2e !important;
+  }
+  .price-currency {
+    color: #475569 !important;
+  }
+  .item-subtitle {
+    color: #334155 !important;
+  }
+}
+
+/* ============================================================
+   REFINED HEADER MASTHEAD & HERO TITLE BANNER
+   ============================================================ */
+.invoice-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px 28px;
+  margin-bottom: 20px;
+  background: linear-gradient(145deg, rgba(17, 29, 51, 0.92), rgba(10, 17, 32, 0.95));
+  border: 1px solid rgba(212, 168, 83, 0.22);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+.invoice-header::before {
+  display: none;
+}
+.invoice-header::after {
+  height: 2px;
+  opacity: 0.9;
+}
+.brand {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+}
+.brand-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  font-size: 20px;
+  flex-shrink: 0;
+  box-shadow: 0 6px 20px rgba(212, 168, 83, 0.25);
+}
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.brand-name {
+  font-family: var(--font-en);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  line-height: 1.1;
+  direction: ltr;
+  text-align: right;
+}
+.brand-subtitle {
+  padding-right: 0;
+  margin-top: 0;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+.invoice-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: rgba(10, 14, 26, 0.52);
+  border: 1px solid rgba(212, 168, 83, 0.16);
+  min-width: 235px;
+}
+.invoice-number-box {
+  padding: 5px 14px;
+  font-size: 13px;
+  letter-spacing: 1.2px;
+  border-radius: 8px;
+  box-shadow: 0 3px 12px rgba(212, 168, 83, 0.22);
+}
+.meta-row-line {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.meta-row-line strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.title-banner {
+  padding: 36px 32px 26px;
+  margin-bottom: 32px;
+  background: radial-gradient(ellipse at 50% 0%, rgba(212, 168, 83, 0.13) 0%, rgba(15, 23, 41, 0.96) 68%);
+  border: 1px solid rgba(212, 168, 83, 0.24);
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(212, 168, 83, 0.14);
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold-light);
+  letter-spacing: 0.4px;
+  margin-bottom: 14px;
+}
+.hero-eyebrow::before,
+.hero-eyebrow::after {
+  content: '';
+  width: 32px;
+  height: 1px;
+  background: linear-gradient(to left, rgba(212, 168, 83, 0.6), transparent);
+}
+.hero-eyebrow::after {
+  background: linear-gradient(to right, rgba(212, 168, 83, 0.6), transparent);
+}
+.title-banner h1 {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.45;
+  color: var(--text-primary);
+  margin: 0 auto;
+  max-width: 720px;
+}
+.title-banner p {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  margin-top: 10px;
+}
+.hero-stats {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(212, 168, 83, 0.14);
+}
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(10, 14, 26, 0.45);
+  border: 1px solid rgba(212, 168, 83, 0.12);
+}
+.hero-stat-value {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--gold-light);
+  font-variant-numeric: tabular-nums;
+}
+.hero-stat-label {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 768px) {
+  .invoice-header {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 18px 18px;
+    gap: 16px;
+  }
+  .brand-name {
+    font-size: 22px;
+  }
+  .invoice-meta {
+    align-items: stretch;
+    min-width: 0;
+  }
+  .invoice-number-box {
+    align-self: flex-start;
+  }
+  .title-banner {
+    padding: 26px 18px 20px;
+  }
+  .title-banner h1 {
+    font-size: 20px;
+  }
+  .hero-stats {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 20px;
+    padding-top: 16px;
+  }
+}
+
+@media print {
+  .invoice-header {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    border-top: 3px solid #b8923f !important;
+    box-shadow: none !important;
+    padding: 16px 20px !important;
+  }
+  .brand-name {
+    -webkit-text-fill-color: #1a1a2e !important;
+    color: #1a1a2e !important;
+  }
+  .brand-subtitle,
+  .meta-row-line {
+    color: #475569 !important;
+  }
+  .meta-row-line strong {
+    color: #1a1a2e !important;
+  }
+  .invoice-meta {
+    background: #f8f9fa !important;
+    border-color: #cbd5e1 !important;
+  }
+  .title-banner {
+    background: #f8f9fa !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    padding: 22px 24px 18px !important;
+  }
+  .hero-eyebrow,
+  .hero-stat-value {
+    color: #8a6a24 !important;
+  }
+  .title-banner h1 {
+    color: #1a1a2e !important;
+  }
+  .title-banner p,
+  .hero-stat-label {
+    color: #475569 !important;
+  }
+  .hero-stat {
+    background: #ffffff !important;
+    border-color: #cbd5e1 !important;
+  }
+  .hero-stats {
+    grid-template-columns: repeat(3, 1fr) !important;
+    border-top-color: #cbd5e1 !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -1270,695 +2051,549 @@ body::before {
 
   <!-- ========== HEADER ========== -->
   <header class="invoice-header">
-
     <div class="brand">
-      <div class="brand-logo">
-        <div class="brand-icon"><i class="fas fa-code"></i></div>
-        <div class="brand-name">OMID DEV</div>
-      </div>
-      <div class="brand-subtitle"><i class="fas fa-cogs"></i> طراحی و توسعه وبسایت‌های حرفه‌ای</div>
-      <div class="client-info">
-        <i class="fas fa-user-tie"></i> <strong>کارفرما:</strong> <span id="clientName">شرکت نمونه فروش خودرو</span>
+      <div class="brand-icon"><i class="fas fa-code"></i></div>
+      <div class="brand-text">
+        <div class="brand-name">MEHR DEV</div>
+        <div class="brand-subtitle">معماری و توسعه سامانه‌های سازمانی وب</div>
       </div>
     </div>
     <div class="invoice-meta">
-      <div class="invoice-number-box">INV-۱۴۰۵-۰۰۱</div>
-      <div class="invoice-date">
-        <i class="far fa-calendar-alt"></i>
-        <span>تاریخ: <strong id="invoiceDate"></strong></span>
+      <div class="invoice-number-box ltr-num">INV-۱۴۰۵-۰۰۲</div>
+      <div class="meta-row-line">
+        <span>کارفرما:</span>
+        <strong id="clientName">پروژه Tigard Cars</strong>
+      </div>
+      <div class="meta-row-line">
+        <span>تاریخ صدور:</span>
+        <strong id="invoiceDate"></strong>
       </div>
     </div>
   </header>
 
   <!-- ========== TITLE BANNER ========== -->
   <div class="title-banner">
-    <h1><i class="fas fa-file-invoice"></i> پیش‌فاکتور طراحی و توسعه وبسایت</h1>
-    <p>نمایندگی فروش خودرو &mdash; وبسایت کامل با پنل مدیریت و ابزارهای پیشرفته</p>
+    <div class="hero-eyebrow">پیشنهاد فنی و مالی</div>
+    <h1>پیش‌فاکتور توسعه پلتفرم فروش و عملیات خودرو</h1>
+    <p>خلاصه ماژول‌ها، دستمزد اولیه و برنامه زمان‌بندی دوماهه</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-value">۱٬۳۰۰٬۰۰۰٬۰۰۰ تومان</span>
+        <span class="hero-stat-label">مبلغ نهایی دستمزد اولیه</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-value">۲۱ ماژول</span>
+        <span class="hero-stat-label">در ۴ گروه اجرایی</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-value">۲ ماه (۸ هفته)</span>
+        <span class="hero-stat-label">همراه با فازهای گذار و مهاجرت</span>
+      </div>
+    </div>
   </div>
 
   <!-- ========== ITEMS LIST ========== -->
-  <div class="section-title"><h2><i class="fas fa-list"></i> خدمات و ماژول‌ها</h2></div>
+  <div class="section-title"><h2><i class="fas fa-list"></i> ریز خدمات، ماژول‌ها و دستمزد اولیه هر جزء</h2></div>
 
   <div class="items-grid" id="itemsGrid">
 
-    <!-- Item 1: Homepage -->
-    <div class="item-card" data-price="25000000" data-id="home" data-title="صفحه اصلی" role="button" tabindex="0">
-      <div class="item-checkbox">
-        <input type="checkbox" id="item-home" checked>
-        <label for="item-home" class="checkmark"></label>
-      </div>
-      <div class="item-content">
-        <div class="item-icon"><i class="fas fa-house"></i></div>
-        <div class="item-title">صفحه اصلی <span class="item-badge">Next.js</span></div>
-        <div class="item-subtitle">طراحی و توسعه صفحه اصلی با Next.js — شامل هدر، Hero Section، اسلایدر خودروهای ویژه، بخش معرفی خدمات، فرم تماس سریع و فوتر کامل</div>
-        <div class="item-tags">
-          <span class="item-tag">⚡ App Router</span>
-          <span class="item-tag">🎨 Tailwind CSS</span>
-          <span class="item-tag">📱 Responsive</span>
-          <span class="item-tag">⚡ SSR/SSG</span>
-          <span class="item-tag">🎬 Framer Motion</span>
-        </div>
-        <div class="item-meta">
-          <span><i class="fas fa-box"></i> <span class="meta-label">تعداد:</span> ۱</span>
-          <span><i class="fas fa-clock"></i> ۷ روز</span>
-          <span><i class="fas fa-pen"></i> ۳ ویرایش</span>
-        </div>
-      </div>
-      <div class="item-price">
-        <span class="price-value">۲۵,۰۰۰,۰۰۰</span>
-        <span class="price-currency">تومان</span>
-      </div>
+    <!-- ==================== GROUP 1 ==================== -->
+    <div class="items-group-header" data-group-header="g1">
+      <div class="items-group-title"><i class="fas fa-globe"></i> گروه اول — پلتفرم عمومی، اطلاعات پایه، کاتالوگ و محتوا</div>
+      <div class="items-group-subtotal" id="subtotal-g1">۲۲۰,۰۰۰,۰۰۰ تومان</div>
     </div>
 
-    <!-- Item 2: Catalog -->
-    <div class="item-card" data-price="35000000" data-id="catalog" data-title="کاتالوگ خودروها" role="button" tabindex="0">
-      <div class="item-checkbox">
-        <input type="checkbox" id="item-catalog" checked>
-        <label for="item-catalog" class="checkmark"></label>
-      </div>
-      <div class="item-content">
-        <div class="item-icon"><i class="fas fa-car"></i></div>
-        <div class="item-title">کاتالوگ خودروها <span class="item-badge">Next.js</span></div>
-        <div class="item-subtitle">نمایش لیست خودروها با ISR، فیلتر پیشرفته، صفحه‌بندی، گالری تصاویر و مشخصات فنی کامل</div>
-        <div class="item-tags">
-          <span class="item-tag">⚡ ISR</span>
-          <span class="item-tag">🗂️ Dynamic Routes</span>
-          <span class="item-tag">🔍 Server Actions</span>
-          <span class="item-tag">🎨 Tailwind</span>
-          <span class="item-tag">📱 Responsive</span>
+    <!-- Item 1 -->
+    <div class="item-card required" data-group="g1" data-price="65000000" data-id="storefront" data-title="وب‌سایت عمومی دوزبانه و نمایشگاه">
+      <div class="item-top">
+        <div class="item-heading">
+          <div class="item-icon"><i class="fas fa-car-side"></i></div>
+          <div class="item-title">وب‌سایت عمومی دوزبانه و نمایشگاه</div>
         </div>
-        <div class="item-meta">
-          <span><i class="fas fa-box"></i> <span class="meta-label">تعداد:</span> ۱</span>
-          <span><i class="fas fa-clock"></i> ۱۰ روز</span>
-          <span><i class="fas fa-pen"></i> ۴ ویرایش</span>
-        </div>
+        <div class="item-price"><span class="price-value">۶۵,۰۰۰,۰۰۰</span>
+        <span class="price-currency">تومان</span></div>
       </div>
-      <div class="item-price">
-        <span class="price-value">۳۵,۰۰۰,۰۰۰</span>
-        <span class="price-currency">تومان</span>
-      </div>
+      <div class="item-subtitle">تکمیل نمایشگاه خودرو، کاتالوگ، فهرست قیمت، نمایندگی‌ها و تماس با ما.</div>
     </div>
 
-    <!-- Item 3: Car Details -->
-    <div class="item-card" data-price="28000000" data-id="details" data-title="صفحه جزئیات خودرو" role="button" tabindex="0">
-      <div class="item-checkbox">
-        <input type="checkbox" id="item-details" checked>
-        <label for="item-details" class="checkmark"></label>
-      </div>
-      <div class="item-content">
-        <div class="item-icon"><i class="fas fa-file-lines"></i></div>
-        <div class="item-title">صفحه جزئیات خودرو <span class="item-badge">Next.js</span></div>
-        <div class="item-subtitle">صفحه اختصاصی هر خودرو با Dynamic Routes، گالری تصاویر، جدول مشخصات فنی، انتخاب رنگ و آپشن، قیمت‌گذاری پویا</div>
-        <div class="item-tags">
-          <span class="item-tag">🗂️ [slug] Route</span>
-          <span class="item-tag">🖼️ Image Gallery</span>
-          <span class="item-tag">⚡ SSR</span>
-          <span class="item-tag">🎨 Tailwind</span>
-          <span class="item-tag">📱 Responsive</span>
+    <!-- Item 2 -->
+    <div class="item-card required" data-group="g1" data-price="40000000" data-id="masterdata" data-title="اطلاعات پایه پویا و تقویم تعطیلات">
+      <div class="item-top">
+        <div class="item-heading">
+          <div class="item-icon"><i class="fas fa-sliders"></i></div>
+          <div class="item-title">اطلاعات پایه و تقویم کاری</div>
         </div>
-        <div class="item-meta">
-          <span><i class="fas fa-box"></i> <span class="meta-label">تعداد:</span> ۱</span>
-          <span><i class="fas fa-clock"></i> ۸ روز</span>
-          <span><i class="fas fa-pen"></i> ۳ ویرایش</span>
-        </div>
+        <div class="item-price"><span class="price-value">۴۰,۰۰۰,۰۰۰</span>
+        <span class="price-currency">تومان</span></div>
       </div>
-      <div class="item-price">
-        <span class="price-value">۲۸,۰۰۰,۰۰۰</span>
-        <span class="price-currency">تومان</span>
-      </div>
+      <div class="item-subtitle">مدیریت استان و شهر، رنگ، بیمه، گارانتی، آپشن‌ها، نمایندگی‌ها و تعطیلات رسمی.</div>
     </div>
 
-    <!-- Item 4: Search & Filter -->
-    <div class="item-card" data-price="45000000" data-id="search" data-title="جستجو و فیلتر پیشرفته" role="button" tabindex="0">
-      <div class="item-checkbox">
-        <input type="checkbox" id="item-search" checked>
-        <label for="item-search" class="checkmark"></label>
-      </div>
-      <div class="item-content">
-        <div class="item-icon"><i class="fas fa-magnifying-glass"></i></div>
-        <div class="item-title">جستجو و فیلتر پیشرفته <span class="item-badge">Next.js</span></div>
-        <div class="item-subtitle">سیستم جستجوی هوشمند با فیلتر ترکیبی بر اساس برند، مدل، سال، قیمت، رنگ، وضعیت — با استفاده از Server Actions و URL Search Params</div>
-        <div class="item-tags">
-          <span class="item-tag">🔍 Server Actions</span>
-          <span class="item-tag">🎯 URL SearchParams</span>
-          <span class="item-tag">⚡ Real-time</span>
-          <span class="item-tag">🗄️ Prisma</span>
-          <span class="item-tag">📱 Responsive</span>
+    <!-- Item 3 -->
+    <div class="item-card required" data-group="g1" data-price="65000000" data-id="catalog3" data-title="کاتالوگ درختی ۳ سطحی و مشخصات فنی">
+      <div class="item-top">
+        <div class="item-heading">
+          <div class="item-icon"><i class="fas fa-sitemap"></i></div>
+          <div class="item-title">کاتالوگ ۳سطحی و مشخصات فنی</div>
         </div>
-        <div class="item-meta">
-          <span><i class="fas fa-box"></i> <span class="meta-label">تعداد:</span> ۱</span>
-          <span><i class="fas fa-clock"></i> ۱۲ روز</span>
-          <span><i class="fas fa-pen"></i> ۵ ویرایش</span>
-        </div>
+        <div class="item-price"><span class="price-value">۶۵,۰۰۰,۰۰۰</span>
+        <span class="price-currency">تومان</span></div>
       </div>
-      <div class="item-price">
-        <span class="price-value">۴۵,۰۰۰,۰۰۰</span>
-        <span class="price-currency">تومان</span>
-      </div>
+      <div class="item-subtitle">تعریف برند، کاربری و مدل، مدیریت گالری و ورود مشخصات فنی به‌صورت دستی یا اکسل.</div>
     </div>
 
-    <!-- Item 5: About Us -->
-    <div class="item-card" data-price="10000000" data-id="about" data-title="درباره ما" role="button" tabindex="0">
-      <div class="item-checkbox">
-        <input type="checkbox" id="item-about" checked>
-        <label for="item-about" class="checkmark"></label>
-      </div>
-      <div class="item-content">
-        <div class="item-icon"><i class="fas fa-building"></i></div>
-        <div class="item-title">درباره ما <span class="item-badge">Next.js</span></div>
-        <div class="item-subtitle">صفحات معرفی شرکت، تیم، تاریخچه، افتخارات و گالری تصاویر — با قابلیت مدیریت محتوا</div>
-        <div class="item-tags">
-          <span class="item-tag">📄 Static Page</span>
-          <span class="item-tag">🎨 Tailwind</span>
-          <span class="item-tag">🗄️ CMS</span>
-          <span class="item-tag">📱 Responsive</span>
+    <!-- Item 4 -->
+    <div class="item-card required" data-group="g1" data-price="50000000" data-id="content" data-title="مدیریت رسانه، طراحی صفحات و اطلاعیه‌ها">
+      <div class="item-top">
+        <div class="item-heading">
+          <div class="item-icon"><i class="fas fa-bullhorn"></i></div>
+          <div class="item-title">مدیریت رسانه، بنرها و اطلاعیه‌ها</div>
         </div>
-        <div class="item-meta">
-          <span><i class="fas fa-box"></i> <span class="meta-label">تعداد:</span> ۱</span>
-          <span><i class="fas fa-clock"></i> ۴ روز</span>
-          <span><i class="fas fa-pen"></i> ۲ ویرایش</span>
-        </div>
+        <div class="item-price"><span class="price-value">۵۰,۰۰۰,۰۰۰</span>
+        <span class="price-currency">تومان</span></div>
       </div>
-      <div class="item-price">
-        <span class="price-value">۱۰,۰۰۰,۰۰۰</span>
-        <span class="price-currency">تومان</span>
-      </div>
+      <div class="item-subtitle">مدیریت تصاویر، ویدیوها و اطلاعیه‌های فروش با زمان‌بندی شروع و پایان.</div>
     </div>
 
-    <!-- Item 6: Contact Us -->
-    <div class="item-card" data-price="12000000" data-id="contact" data-title="تماس با ما" role="button" tabindex="0">
-      <div class="item-checkbox">
-        <input type="checkbox" id="item-contact" checked>
-        <label for="item-contact" class="checkmark"></label>
-      </div>
-      <div class="item-content">
-        <div class="item-icon"><i class="fas fa-phone"></i></div>
-        <div class="item-title">تماس با ما <span class="item-badge">Next.js</span></div>
-        <div class="item-subtitle">فرم تماس هوشمند با اعتبارسنجی سمت کلاینت و سرور، نقشه تعاملی، اطلاعات شعب و ساعات کاری</div>
-        <div class="item-tags">
-          <span class="item-tag">📝 Server Action</span>
-          <span class="item-tag">✅ Validation</span>
-          <span class="item-tag">🗺️ Map</span>
-          <span class="item-tag">📱 Responsive</span>
-        </div>
-        <div class="item-meta">
-          <span><i class="fas fa-box"></i> <span class="meta-label">تعداد:</span> ۱</span>
-          <span><i class="fas fa-clock"></i> ۴ روز</span>
-          <span><i class="fas fa-pen"></i> ۲ ویرایش</span>
-        </div>
-      </div>
-      <div class="item-price">
-        <span class="price-value">۱۲,۰۰۰,۰۰۰</span>
-        <span class="price-currency">تومان</span>
-      </div>
+    <!-- ==================== GROUP 2 ==================== -->
+    <div class="items-group-header" data-group-header="g2">
+      <div class="items-group-title"><i class="fas fa-coins"></i> گروه دوم — فروش، وایت‌لیست، مشتریان، مالی و قرارداد دیجیتال</div>
+      <div class="items-group-subtotal" id="subtotal-g2">۴۵۵,۰۰۰,۰۰۰ تومان</div>
     </div>
 
-    <!-- Item 7: Admin Panel -->
-    <div class="item-card" data-price="70000000" data-id="admin" data-title="پنل مدیریت" role="button" tabindex="0">
-      <div class="item-checkbox">
-        <input type="checkbox" id="item-admin" checked>
-        <label for="item-admin" class="checkmark"></label>
-      </div>
-      <div class="item-content">
-        <div class="item-icon"><i class="fas fa-gear"></i></div>
-        <div class="item-title">پنل مدیریت <span class="item-badge">Next.js</span></div>
-        <div class="item-subtitle">داشبورد مدیریت کامل با React Admin، مدیریت خودروها، کاربران، سفارشات، محتوا، تنظیمات و گزارشات آماری</div>
-        <div class="item-tags">
-          <span class="item-tag">📊 Dashboard</span>
-          <span class="item-tag">🔐 NextAuth</span>
-          <span class="item-tag">🗄️ CRUD</span>
-          <span class="item-tag">📈 Charts</span>
-          <span class="item-tag">📱 Responsive</span>
+    <!-- Item 5 -->
+    <div class="item-card required" data-group="g2" data-price="90000000" data-id="sales-programs" data-title="بخشنامه، برنامه فروش و پرداخت چندمرحله‌ای">
+      <div class="item-top">
+        <div class="item-heading">
+          <div class="item-icon"><i class="fas fa-tags"></i></div>
+          <div class="item-title">بخشنامه و برنامه‌های فروش</div>
         </div>
-        <div class="item-meta">
-          <span><i class="fas fa-box"></i> <span class="meta-label">تعداد:</span> ۱</span>
-          <span><i class="fas fa-clock"></i> ۱۸ روز</span>
-          <span><i class="fas fa-pen"></i> ۶ ویرایش</span>
-        </div>
+        <div class="item-price"><span class="price-value">۹۰,۰۰۰,۰۰۰</span>
+        <span class="price-currency">تومان</span></div>
       </div>
-      <div class="item-price">
-        <span class="price-value">۷۰,۰۰۰,۰۰۰</span>
-        <span class="price-currency">تومان</span>
-      </div>
+      <div class="item-subtitle">مدیریت فروش نقدی و چندمرحله‌ای با کنترل دقیق ظرفیت کل و رنگ.</div>
     </div>
 
-    <!-- Item 8: Blog -->
-    <div class="item-card" data-price="22000000" data-id="blog" data-title="وبلاگ / مقالات" role="button" tabindex="0">
-      <div class="item-checkbox">
-        <input type="checkbox" id="item-blog" checked>
-        <label for="item-blog" class="checkmark"></label>
-      </div>
-      <div class="item-content">
-        <div class="item-icon"><i class="fas fa-pen-fancy"></i></div>
-        <div class="item-title">وبلاگ / مقالات <span class="item-badge">Next.js</span></div>
-        <div class="item-subtitle">سیستم مدیریت محتوای کامل با دسته‌بندی، برچسب‌ها، نظرات کاربران، جستجوی داخلی و SEO بهینه</div>
-        <div class="item-tags">
-          <span class="item-tag">🗂️ Dynamic Routes</span>
-          <span class="item-tag">📝 MDX / CMS</span>
-          <span class="item-tag">💬 Comments</span>
-          <span class="item-tag">🔍 Search</span>
-          <span class="item-tag">📱 Responsive</span>
+    <!-- Item 6 -->
+    <div class="item-card required" data-group="g2" data-price="45000000" data-id="whitelist" data-title="مدیریت وایت‌لیست تکی و اکسل اعتبارسنجی‌شده">
+      <div class="item-top">
+        <div class="item-heading">
+          <div class="item-icon"><i class="fas fa-user-check"></i></div>
+          <div class="item-title">وایت‌لیست تکی و اکسل</div>
         </div>
-        <div class="item-meta">
-          <span><i class="fas fa-box"></i> <span class="meta-label">تعداد:</span> ۱</span>
-          <span><i class="fas fa-clock"></i> ۷ روز</span>
-          <span><i class="fas fa-pen"></i> ۳ ویرایش</span>
-        </div>
+        <div class="item-price"><span class="price-value">۴۵,۰۰۰,۰۰۰</span>
+        <span class="price-currency">تومان</span></div>
       </div>
-      <div class="item-price">
-        <span class="price-value">۲۲,۰۰۰,۰۰۰</span>
-        <span class="price-currency">تومان</span>
-      </div>
+      <div class="item-subtitle">تعریف و کنترل کد ملی‌های مجاز خرید به‌صورت تکی و گروهی با اعتبارسنجی.</div>
     </div>
 
-    <!-- Item 9: Compare -->
-    <div class="item-card" data-price="18000000" data-id="compare" data-title="مقایسه خودروها" role="button" tabindex="0">
-      <div class="item-checkbox">
-        <input type="checkbox" id="item-compare" checked>
-        <label for="item-compare" class="checkmark"></label>
-      </div>
-      <div class="item-content">
-        <div class="item-icon"><i class="fas fa-scale-balanced"></i></div>
-        <div class="item-title">مقایسه خودروها <span class="item-badge">Next.js</span></div>
-        <div class="item-subtitle">ابزار مقایسه حرفه‌ای با قابلیت انتخاب چند خودرو، نمایش جدولی مشخصات فنی، اختلاف قیمت و نمودار مقایسه</div>
-        <div class="item-tags">
-          <span class="item-tag">⚡ Client Component</span>
-          <span class="item-tag">📊 Charts</span>
-          <span class="item-tag">🎨 Tailwind</span>
-          <span class="item-tag">📱 Responsive</span>
+    <!-- Item 7 -->
+    <div class="item-card required" data-group="g2" data-price="45000000" data-id="customers" data-title="مدیریت متقاضیان/مشتریان و سطل بازیافت">
+      <div class="item-top">
+        <div class="item-heading">
+          <div class="item-icon"><i class="fas fa-users"></i></div>
+          <div class="item-title">مدیریت متقاضیان و مشتریان</div>
         </div>
-        <div class="item-meta">
-          <span><i class="fas fa-box"></i> <span class="meta-label">تعداد:</span> ۱</span>
-          <span><i class="fas fa-clock"></i> ۶ روز</span>
-          <span><i class="fas fa-pen"></i> ۳ ویرایش</span>
-        </div>
+        <div class="item-price"><span class="price-value">۴۵,۰۰۰,۰۰۰</span>
+        <span class="price-currency">تومان</span></div>
       </div>
-      <div class="item-price">
-        <span class="price-value">۱۸,۰۰۰,۰۰۰</span>
-        <span class="price-currency">تومان</span>
-      </div>
+      <div class="item-subtitle">تفکیک متقاضیان از خریداران، پروفایل جامع و حذف و بازیابی مجوزدار.</div>
     </div>
 
-    <!-- Item 10: Loan Calculator -->
-    <div class="item-card" data-price="15000000" data-id="loan" data-title="محاسبه اقساط / وام" role="button" tabindex="0">
-      <div class="item-checkbox">
-        <input type="checkbox" id="item-loan" checked>
-        <label for="item-loan" class="checkmark"></label>
-      </div>
-      <div class="item-content">
-        <div class="item-icon"><i class="fas fa-calculator"></i></div>
-        <div class="item-title">محاسبه اقساط / وام <span class="item-badge">Next.js</span></div>
-        <div class="item-subtitle">ماشین حساب اقساط با محاسبه سود، جدول بازپرداخت، مقایسه بانک‌ها و خروجی PDF — با React Hook Form</div>
-        <div class="item-tags">
-          <span class="item-tag">🧮 Interactive</span>
-          <span class="item-tag">📊 Charts</span>
-          <span class="item-tag">📄 PDF Export</span>
-          <span class="item-tag">📱 Responsive</span>
+    <!-- Item 8 -->
+    <div class="item-card required" data-group="g2" data-price="105000000" data-id="payments" data-title="درگاه پرداخت، کارتابل حسابداری و دفتر کل">
+      <div class="item-top">
+        <div class="item-heading">
+          <div class="item-icon"><i class="fas fa-landmark"></i></div>
+          <div class="item-title">درگاه پرداخت و کارتابل حسابداری</div>
         </div>
-        <div class="item-meta">
-          <span><i class="fas fa-box"></i> <span class="meta-label">تعداد:</span> ۱</span>
-          <span><i class="fas fa-clock"></i> ۶ روز</span>
-          <span><i class="fas fa-pen"></i> ۳ ویرایش</span>
-        </div>
+        <div class="item-price"><span class="price-value">۱۰۵,۰۰۰,۰۰۰</span>
+        <span class="price-currency">تومان</span></div>
       </div>
-      <div class="item-price">
-        <span class="price-value">۱۵,۰۰۰,۰۰۰</span>
-        <span class="price-currency">تومان</span>
-      </div>
+      <div class="item-subtitle">اتصال به درگاه بانکی و ثبت فیش دستی، تطبیق مالی و تأیید حسابداری.</div>
     </div>
 
-    <!-- ===== TECHNICAL ITEMS (اجباری) ===== -->
+    <!-- Item 9 -->
+    <div class="item-card required" data-group="g2" data-price="70000000" data-id="invoicing" data-title="موتور محاسبه سود و فاکتور رسمی فروش">
+      <div class="item-top">
+        <div class="item-heading">
+          <div class="item-icon"><i class="fas fa-calculator"></i></div>
+          <div class="item-title">محاسبه سود و فاکتور رسمی</div>
+        </div>
+        <div class="item-price"><span class="price-value">۷۰,۰۰۰,۰۰۰</span>
+        <span class="price-currency">تومان</span></div>
+      </div>
+      <div class="item-subtitle">محاسبه سود مشارکت، تأخیر و انصراف و صدور فاکتور با بیمه، مالیات و هزینه‌های شماره‌گذاری.</div>
+    </div>
+
+    <!-- Item 10 -->
+    <div class="item-card required" data-group="g2" data-price="100000000" data-id="esign" data-title="قالب قرارداد نسخه‌دار و امضای دیجیتال ایران‌ساین">
+      <div class="item-top">
+        <div class="item-heading">
+          <div class="item-icon"><i class="fas fa-file-signature"></i></div>
+          <div class="item-title">قرارداد و امضای دیجیتال</div>
+        </div>
+        <div class="item-price"><span class="price-value">۱۰۰,۰۰۰,۰۰۰</span>
+        <span class="price-currency">تومان</span></div>
+      </div>
+      <div class="item-subtitle">نسخه‌بندی قالب قرارداد، ارسال برای امضای دیجیتال و بایگانی نسخه امضاشده.</div>
+    </div>
+
+    <!-- ==================== GROUP 3 ==================== -->
+    <div class="items-group-header" data-group-header="g3">
+      <div class="items-group-title"><i class="fas fa-truck-ramp-box"></i> گروه سوم — گمرک، شاسی، پرونده فروش ۷مرحله‌ای، کاردکس و تحویل</div>
+      <div class="items-group-subtotal" id="subtotal-g3">۲۹۰,۰۰۰,۰۰۰ تومان</div>
+    </div>
 
     <!-- Item 11 -->
-    <div class="item-card required" data-price="55000000" data-id="architecture" data-title="معماری و طراحی سیستم">
-      <div class="item-checkbox">
-        <input type="checkbox" id="item-architecture" checked disabled>
-        <label for="item-architecture" class="checkmark"></label>
-        <span class="required-badge">🔒</span>
-      </div>
-      <div class="item-content">
-        <div class="item-icon"><i class="fas fa-sitemap"></i></div>
-        <div class="item-title">معماری و طراحی سیستم <span class="item-badge">Enterprise</span> <span class="required-label">اجباری</span></div>
-        <div class="item-subtitle">طراحی معماری کامل پروژه شامل ساختار پوشه‌ها، کامپوننت‌ها، ماژول‌ها، مسیریابی، مدیریت state، الگوهای طراحی و بهترین شیوه‌های Next.js</div>
-        <div class="item-tags">
-          <span class="item-tag">🏗️ Clean Architecture</span>
-          <span class="item-tag">📁 Project Structure</span>
-          <span class="item-tag">🎯 Design Patterns</span>
-          <span class="item-tag">📊 System Design Doc</span>
-          <span class="item-tag">🔗 API Design</span>
+    <div class="item-card required" data-group="g3" data-price="65000000" data-id="customs" data-title="فرمول شماره‌گذاری، گمرک، کوتاژ و کاردکس مرجع">
+      <div class="item-top">
+        <div class="item-heading">
+          <div class="item-icon"><i class="fas fa-passport"></i></div>
+          <div class="item-title">گمرک، کوتاژ و کاردکس مرجع</div>
         </div>
-        <div class="item-meta">
-          <span><i class="fas fa-box"></i> <span class="meta-label">تعداد:</span> ۱</span>
-          <span><i class="fas fa-clock"></i> ۵ روز</span>
-          <span><i class="fas fa-pen"></i> ۲ ویرایش</span>
-        </div>
+        <div class="item-price"><span class="price-value">۶۵,۰۰۰,۰۰۰</span>
+        <span class="price-currency">تومان</span></div>
       </div>
-      <div class="item-price">
-        <span class="price-value">۵۵,۰۰۰,۰۰۰</span>
-        <span class="price-currency">تومان</span>
-      </div>
+      <div class="item-subtitle">ثبت اظهارنامه و کوتاژ گمرکی، شماره‌گذاری خودکار و مدیریت کاردکس مرجع.</div>
     </div>
 
     <!-- Item 12 -->
-    <div class="item-card required" data-price="48000000" data-id="security" data-title="امنیت و احراز هویت">
-      <div class="item-checkbox">
-        <input type="checkbox" id="item-security" checked disabled>
-        <label for="item-security" class="checkmark"></label>
-        <span class="required-badge">🔒</span>
-      </div>
-      <div class="item-content">
-        <div class="item-icon"><i class="fas fa-shield-halved"></i></div>
-        <div class="item-title">امنیت و احراز هویت <span class="item-badge">NextAuth</span> <span class="required-label">اجباری</span></div>
-        <div class="item-subtitle">پیاده‌سازی کامل امنیت با NextAuth.js، احراز هویت دو مرحله‌ای، مدیریت نقش‌ها و سطح دسترسی، محافظت از API ها، رمزنگاری داده‌ها</div>
-        <div class="item-tags">
-          <span class="item-tag">🔐 NextAuth.js</span>
-          <span class="item-tag">🛡️ RBAC</span>
-          <span class="item-tag">📱 2FA</span>
-          <span class="item-tag">🔑 JWT</span>
-          <span class="item-tag">🛡️ CSRF/XSS</span>
+    <div class="item-card required" data-group="g3" data-price="60000000" data-id="chassis" data-title="مدیریت شاسی، PDI و ایمپورت اکسل پویا">
+      <div class="item-top">
+        <div class="item-heading">
+          <div class="item-icon"><i class="fas fa-barcode"></i></div>
+          <div class="item-title">مدیریت شاسی و PDI</div>
         </div>
-        <div class="item-meta">
-          <span><i class="fas fa-box"></i> <span class="meta-label">تعداد:</span> ۱</span>
-          <span><i class="fas fa-clock"></i> ۱۰ روز</span>
-          <span><i class="fas fa-pen"></i> ۳ ویرایش</span>
-        </div>
+        <div class="item-price"><span class="price-value">۶۰,۰۰۰,۰۰۰</span>
+        <span class="price-currency">تومان</span></div>
       </div>
-      <div class="item-price">
-        <span class="price-value">۴۸,۰۰۰,۰۰۰</span>
-        <span class="price-currency">تومان</span>
-      </div>
+      <div class="item-subtitle">ورود گروهی شاسی با اکسل، کنترل کیفیت (PDI) و اتصال به کوتاژ و کاردکس.</div>
     </div>
 
     <!-- Item 13 -->
-    <div class="item-card required" data-price="50000000" data-id="database" data-title="طراحی API و پایگاه داده">
-      <div class="item-checkbox">
-        <input type="checkbox" id="item-database" checked disabled>
-        <label for="item-database" class="checkmark"></label>
-        <span class="required-badge">🔒</span>
-      </div>
-      <div class="item-content">
-        <div class="item-icon"><i class="fas fa-database"></i></div>
-        <div class="item-title">طراحی API و پایگاه داده <span class="item-badge">Prisma</span> <span class="required-label">اجباری</span></div>
-        <div class="item-subtitle">طراحی و پیاده‌سازی پایگاه داده با PostgreSQL و Prisma ORM، API های RESTful و GraphQL، بهینه‌سازی کوئری‌ها و ایندکس‌گذاری</div>
-        <div class="item-tags">
-          <span class="item-tag">🗄️ PostgreSQL</span>
-          <span class="item-tag">🔷 Prisma ORM</span>
-          <span class="item-tag">🌐 REST API</span>
-          <span class="item-tag">📊 ERD Design</span>
-          <span class="item-tag">⚡ Query Opt.</span>
+    <div class="item-card required" data-group="g3" data-price="95000000" data-id="sales-case" data-title="پرونده فروش ۷مرحله‌ای، مدارک مستقل و ابطال">
+      <div class="item-top">
+        <div class="item-heading">
+          <div class="item-icon"><i class="fas fa-folder-open"></i></div>
+          <div class="item-title">پرونده فروش و مدارک</div>
         </div>
-        <div class="item-meta">
-          <span><i class="fas fa-box"></i> <span class="meta-label">تعداد:</span> ۱</span>
-          <span><i class="fas fa-clock"></i> ۱۰ روز</span>
-          <span><i class="fas fa-pen"></i> ۳ ویرایش</span>
-        </div>
+        <div class="item-price"><span class="price-value">۹۵,۰۰۰,۰۰۰</span>
+        <span class="price-currency">تومان</span></div>
       </div>
-      <div class="item-price">
-        <span class="price-value">۵۰,۰۰۰,۰۰۰</span>
-        <span class="price-currency">تومان</span>
-      </div>
+      <div class="item-subtitle">پیگیری ۷مرحله‌ای پرونده، بارگذاری و بررسی مدارک و مدیریت ابطال و استرداد.</div>
     </div>
 
     <!-- Item 14 -->
-    <div class="item-card required" data-price="38000000" data-id="seo" data-title="SEO و بهینه‌سازی">
-      <div class="item-checkbox">
-        <input type="checkbox" id="item-seo" checked disabled>
-        <label for="item-seo" class="checkmark"></label>
-        <span class="required-badge">🔒</span>
-      </div>
-      <div class="item-content">
-        <div class="item-icon"><i class="fas fa-rocket"></i></div>
-        <div class="item-title">SEO و بهینه‌سازی سرعت <span class="item-badge">Core Web Vitals</span> <span class="required-label">اجباری</span></div>
-        <div class="item-subtitle">بهینه‌سازی کامل برای موتورهای جستجو، Core Web Vitals، LCP/LSI/CLS، متادیتا، Structured Data، sitemap، performance optimization</div>
-        <div class="item-tags">
-          <span class="item-tag">🚀 Core Web Vitals</span>
-          <span class="item-tag">📊 Lighthouse</span>
-          <span class="item-tag">🔍 Schema.org</span>
-          <span class="item-tag">📄 Sitemap/RSS</span>
-          <span class="item-tag">⚡ Image Opt.</span>
+    <div class="item-card required" data-group="g3" data-price="40000000" data-id="pdf-engine" data-title="موتور تولید PDF رسمی و کاردکس ۳حالته">
+      <div class="item-top">
+        <div class="item-heading">
+          <div class="item-icon"><i class="fas fa-file-pdf"></i></div>
+          <div class="item-title">صدور PDF و کاردکس ۳حالته</div>
         </div>
-        <div class="item-meta">
-          <span><i class="fas fa-box"></i> <span class="meta-label">تعداد:</span> ۱</span>
-          <span><i class="fas fa-clock"></i> ۷ روز</span>
-          <span><i class="fas fa-pen"></i> ۲ ویرایش</span>
-        </div>
+        <div class="item-price"><span class="price-value">۴۰,۰۰۰,۰۰۰</span>
+        <span class="price-currency">تومان</span></div>
       </div>
-      <div class="item-price">
-        <span class="price-value">۳۸,۰۰۰,۰۰۰</span>
-        <span class="price-currency">تومان</span>
-      </div>
+      <div class="item-subtitle">تولید خودکار کاردکس، قرارداد و فاکتور رسمی با قالب استاندارد فارسی.</div>
     </div>
 
     <!-- Item 15 -->
-    <div class="item-card required" data-price="25000000" data-id="pwa" data-title="طراحی واکنش‌گرا و PWA">
-      <div class="item-checkbox">
-        <input type="checkbox" id="item-pwa" checked disabled>
-        <label for="item-pwa" class="checkmark"></label>
-        <span class="required-badge">🔒</span>
-      </div>
-      <div class="item-content">
-        <div class="item-icon"><i class="fas fa-mobile-screen-button"></i></div>
-        <div class="item-title">طراحی واکنش‌گرا و PWA <span class="item-badge">Progressive</span> <span class="required-label">اجباری</span></div>
-        <div class="item-subtitle">طراحی کاملاً واکنش‌گرا برای موبایل، تبلت و دسکتاپ. پیاده‌سازی PWA با Service Worker، push notification، حالت آفلاین و نصب روی دستگاه</div>
-        <div class="item-tags">
-          <span class="item-tag">📱 Mobile First</span>
-          <span class="item-tag">⚡ Service Worker</span>
-          <span class="item-tag">🔔 Push Notif.</span>
-          <span class="item-tag">📲 Installable</span>
-          <span class="item-tag">🎨 Tailwind</span>
+    <div class="item-card required" data-group="g3" data-price="30000000" data-id="delivery" data-title="شماره‌گذاری راهور، برگ سبز و تحویل خودرو">
+      <div class="item-top">
+        <div class="item-heading">
+          <div class="item-icon"><i class="fas fa-key"></i></div>
+          <div class="item-title">شماره‌گذاری و تحویل خودرو</div>
         </div>
-        <div class="item-meta">
-          <span><i class="fas fa-box"></i> <span class="meta-label">تعداد:</span> ۱</span>
-          <span><i class="fas fa-clock"></i> ۶ روز</span>
-          <span><i class="fas fa-pen"></i> ۲ ویرایش</span>
-        </div>
+        <div class="item-price"><span class="price-value">۳۰,۰۰۰,۰۰۰</span>
+        <span class="price-currency">تومان</span></div>
       </div>
-      <div class="item-price">
-        <span class="price-value">۲۵,۰۰۰,۰۰۰</span>
-        <span class="price-currency">تومان</span>
-      </div>
+      <div class="item-subtitle">ثبت پلاک و برگ سبز، مدیریت تحویل به مشتری یا وکیل و شروع گارانتی.</div>
     </div>
 
-    <!-- Item 16 -->
-    <div class="item-card required" data-price="42000000" data-id="testing" data-title="تست و تضمین کیفیت">
-      <div class="item-checkbox">
-        <input type="checkbox" id="item-testing" checked disabled>
-        <label for="item-testing" class="checkmark"></label>
-        <span class="required-badge">🔒</span>
-      </div>
-      <div class="item-content">
-        <div class="item-icon"><i class="fas fa-flask"></i></div>
-        <div class="item-title">تست و تضمین کیفیت <span class="item-badge">QA</span> <span class="required-label">اجباری</span></div>
-        <div class="item-subtitle">نوشتن تست‌های Unit با Jest، تست کامپوننت با React Testing Library، تست E2E با Cypress، تست API و یکپارچه‌سازی</div>
-        <div class="item-tags">
-          <span class="item-tag">🧪 Jest</span>
-          <span class="item-tag">🎯 RTL</span>
-          <span class="item-tag">🔄 Cypress</span>
-          <span class="item-tag">📊 Coverage 80%</span>
-          <span class="item-tag">🔗 API Tests</span>
-        </div>
-        <div class="item-meta">
-          <span><i class="fas fa-box"></i> <span class="meta-label">تعداد:</span> ۱</span>
-          <span><i class="fas fa-clock"></i> ۱۰ روز</span>
-          <span><i class="fas fa-pen"></i> ۳ ویرایش</span>
-        </div>
-      </div>
-      <div class="item-price">
-        <span class="price-value">۴۲,۰۰۰,۰۰۰</span>
-        <span class="price-currency">تومان</span>
-      </div>
+    <!-- ==================== GROUP 4 (REQUIRED + ENTERPRISE) ==================== -->
+    <div class="items-group-header" data-group-header="g4">
+      <div class="items-group-title"><i class="fas fa-shield-halved"></i> گروه چهارم — معماری پایه، امنیت، گزارش‌دهی سازمانی، QA و استقرار</div>
+      <div class="items-group-subtotal" id="subtotal-g4">۳۳۵,۰۰۰,۰۰۰ تومان</div>
     </div>
 
-    <!-- Item 17 -->
-    <div class="item-card required" data-price="32000000" data-id="devops" data-title="استقرار و DevOps">
-      <div class="item-checkbox">
-        <input type="checkbox" id="item-devops" checked disabled>
-        <label for="item-devops" class="checkmark"></label>
-        <span class="required-badge">🔒</span>
-      </div>
-      <div class="item-content">
-        <div class="item-icon"><i class="fas fa-cloud-arrow-up"></i></div>
-        <div class="item-title">استقرار و CI/CD <span class="item-badge">DevOps</span> <span class="required-label">اجباری</span></div>
-        <div class="item-subtitle">راه‌اندازی Vercel/سرور اختصاصی، پیاده‌سازی CI/CD با GitHub Actions، داکرایز کردن پروژه، مانیتورینگ و لاگینگ</div>
-        <div class="item-tags">
-          <span class="item-tag">🚀 Vercel</span>
-          <span class="item-tag">🔄 GitHub Actions</span>
-          <span class="item-tag">🐳 Docker</span>
-          <span class="item-tag">📊 Monitoring</span>
-          <span class="item-tag">🌐 Custom Domain</span>
+    <!-- Item 16 (Required) -->
+    <div class="item-card required" data-group="g4" data-price="90000000" data-id="architecture" data-title="معماری ماژولار، PostgreSQL و REST API v1">
+      <div class="item-top">
+        <div class="item-heading">
+          <div class="item-icon"><i class="fas fa-database"></i></div>
+          <div class="item-title">معماری پایه و پایگاه داده جدید</div>
         </div>
-        <div class="item-meta">
-          <span><i class="fas fa-box"></i> <span class="meta-label">تعداد:</span> ۱</span>
-          <span><i class="fas fa-clock"></i> ۵ روز</span>
-          <span><i class="fas fa-pen"></i> ۲ ویرایش</span>
+        <div class="item-price"><span class="price-value">۹۰,۰۰۰,۰۰۰</span>
+        <span class="price-currency">تومان</span></div>
+      </div>
+      <div class="item-subtitle">ارتقای زیرساخت به PostgreSQL، ذخیره‌سازی امن فایل‌ها و API یکپارچه.</div>
+    </div>
+
+    <!-- Item 17 (Required) -->
+    <div class="item-card required" data-group="g4" data-price="65000000" data-id="security" data-title="امنیت، RBAC ریزدانه، 2FA و AuditLog">
+      <div class="item-top">
+        <div class="item-heading">
+          <div class="item-icon"><i class="fas fa-lock"></i></div>
+          <div class="item-title">امنیت و کنترل دسترسی (RBAC)</div>
         </div>
+        <div class="item-price"><span class="price-value">۶۵,۰۰۰,۰۰۰</span>
+        <span class="price-currency">تومان</span></div>
       </div>
-      <div class="item-price">
-        <span class="price-value">۳۲,۰۰۰,۰۰۰</span>
-        <span class="price-currency">تومان</span>
-      </div>
+      <div class="item-subtitle">تعریف ۸ نقش سازمانی، احراز هویت دومرحله‌ای و ثبت تاریخچه عملیات.</div>
     </div>
 
     <!-- Item 18 -->
-    <div class="item-card required" data-price="48000000" data-id="ui-ux" data-title="طراحی UI/UX">
-      <div class="item-checkbox">
-        <input type="checkbox" id="item-uiux" checked disabled>
-        <label for="item-uiux" class="checkmark"></label>
-        <span class="required-badge">🔒</span>
-      </div>
-      <div class="item-content">
-        <div class="item-icon"><i class="fas fa-paint-brush"></i></div>
-        <div class="item-title">طراحی UI/UX <span class="item-badge">Figma</span> <span class="required-label">اجباری</span></div>
-        <div class="item-subtitle">طراحی کامل رابط کاربری و تجربه کاربری در Figma شامل وایرفریم، پروتوتایپ تعاملی، دیزاین سیستم، کامپوننت‌ها و طراحی ریسپانسیو</div>
-        <div class="item-tags">
-          <span class="item-tag">🎨 Figma</span>
-          <span class="item-tag">📐 Wireframe</span>
-          <span class="item-tag">🔄 Prototype</span>
-          <span class="item-tag">🎯 Design System</span>
-          <span class="item-tag">📱 Responsive</span>
+    <div class="item-card required" data-group="g4" data-price="55000000" data-id="reports" data-title="داشبورد، گزارش‌های نظارتی و اتونوین/صمت">
+      <div class="item-top">
+        <div class="item-heading">
+          <div class="item-icon"><i class="fas fa-chart-line"></i></div>
+          <div class="item-title">داشبورد، گزارش‌ها و خروجی صمت</div>
         </div>
-        <div class="item-meta">
-          <span><i class="fas fa-box"></i> <span class="meta-label">تعداد:</span> ۱</span>
-          <span><i class="fas fa-clock"></i> ۱۲ روز</span>
-          <span><i class="fas fa-pen"></i> ۴ ویرایش</span>
-        </div>
+        <div class="item-price"><span class="price-value">۵۵,۰۰۰,۰۰۰</span>
+        <span class="price-currency">تومان</span></div>
       </div>
-      <div class="item-price">
-        <span class="price-value">۴۸,۰۰۰,۰۰۰</span>
-        <span class="price-currency">تومان</span>
-      </div>
+      <div class="item-subtitle">داشبورد مدیریتی، گزارش فروش و مالی و خروجی استاندارد اتونوین و وزارت صمت.</div>
     </div>
 
     <!-- Item 19 -->
-    <div class="item-card required" data-price="20000000" data-id="docs" data-title="مستندات فنی">
-      <div class="item-checkbox">
-        <input type="checkbox" id="item-docs" checked disabled>
-        <label for="item-docs" class="checkmark"></label>
-        <span class="required-badge">🔒</span>
-      </div>
-      <div class="item-content">
-        <div class="item-icon"><i class="fas fa-book"></i></div>
-        <div class="item-title">مستندات فنی و آموزش <span class="item-badge">Docs</span> <span class="required-label">اجباری</span></div>
-        <div class="item-subtitle">تهیه مستندات کامل فنی شامل معماری سیستم، راهنمای نصب و استقرار، راهنمای API، مستندات کاربری و جلسات آموزش تیم کارفرما</div>
-        <div class="item-tags">
-          <span class="item-tag">📄 Technical Docs</span>
-          <span class="item-tag">📘 API Docs</span>
-          <span class="item-tag">🎓 Training</span>
-          <span class="item-tag">📋 User Guide</span>
-          <span class="item-tag">🔧 Setup Guide</span>
+    <div class="item-card required" data-group="g4" data-price="45000000" data-id="tickets-sms" data-title="تیکتینگ داخلی/SLA و موتور پیامک">
+      <div class="item-top">
+        <div class="item-heading">
+          <div class="item-icon"><i class="fas fa-headset"></i></div>
+          <div class="item-title">تیکتینگ داخلی و پیامک</div>
         </div>
-        <div class="item-meta">
-          <span><i class="fas fa-box"></i> <span class="meta-label">تعداد:</span> ۱</span>
-          <span><i class="fas fa-clock"></i> ۷ روز</span>
-          <span><i class="fas fa-pen"></i> ۲ ویرایش</span>
-        </div>
+        <div class="item-price"><span class="price-value">۴۵,۰۰۰,۰۰۰</span>
+        <span class="price-currency">تومان</span></div>
       </div>
-      <div class="item-price">
-        <span class="price-value">۲۰,۰۰۰,۰۰۰</span>
-        <span class="price-currency">تومان</span>
-      </div>
+      <div class="item-subtitle">سامانه پیگیری بین‌واحدی و ارسال پیامک‌های اطلاع‌رسانی در مراحل مختلف.</div>
     </div>
 
-    <!-- Item 20 -->
-    <div class="item-card required" data-price="12000000" data-id="support" data-title="پشتیبانی و نگهداری">
-      <div class="item-checkbox">
-        <input type="checkbox" id="item-support" checked disabled>
-        <label for="item-support" class="checkmark"></label>
-        <span class="required-badge">🔒</span>
-      </div>
-      <div class="item-content">
-        <div class="item-icon"><i class="fas fa-arrows-rotate"></i></div>
-        <div class="item-title">پشتیبانی و نگهداری <span class="item-badge">۳ ماهه</span> <span class="required-label">اجباری</span></div>
-        <div class="item-subtitle">پشتیبانی فنی سه ماهه شامل رفع باگ، بروزرسانی وابستگی‌ها، پشتیبان‌گیری دوره‌ای، مانیتورینگ و مشاوره فنی</div>
-        <div class="item-tags">
-          <span class="item-tag">🔧 Bug Fixing</span>
-          <span class="item-tag">🔄 Updates</span>
-          <span class="item-tag">💾 Backup</span>
-          <span class="item-tag">📊 Monitoring</span>
-          <span class="item-tag">🎓 Support</span>
+    <!-- Item 20 (Required) -->
+    <div class="item-card required" data-group="g4" data-price="50000000" data-id="qa-devops" data-title="تست، QA، DevOps و رفع ۲۰ باگ مرجع">
+      <div class="item-top">
+        <div class="item-heading">
+          <div class="item-icon"><i class="fas fa-flask-vial"></i></div>
+          <div class="item-title">تست، استقرار و آماده‌سازی سرور</div>
         </div>
-        <div class="item-meta">
-          <span><i class="fas fa-box"></i> <span class="meta-label">تعداد:</span> ۳ ماه</span>
-          <span><i class="fas fa-clock"></i> ۳ ماه</span>
-          <span><i class="fas fa-pen"></i> نامحدود</span>
+        <div class="item-price"><span class="price-value">۵۰,۰۰۰,۰۰۰</span>
+        <span class="price-currency">تومان</span></div>
+      </div>
+      <div class="item-subtitle">آزمون کامل عملکرد و هم‌زمانی، رفع ایرادات، استقرار خودکار و پشتیبان‌گیری.</div>
+    </div>
+
+    <!-- Item 21 (Required) -->
+    <div class="item-card required" data-group="g4" data-price="30000000" data-id="docs-support" data-title="مستندسازی فنی/کاربری، آموزش و پشتیبانی اولیه">
+      <div class="item-top">
+        <div class="item-heading">
+          <div class="item-icon"><i class="fas fa-book-open"></i></div>
+          <div class="item-title">مستندسازی، آموزش و پشتیبانی اولیه</div>
         </div>
+        <div class="item-price"><span class="price-value">۳۰,۰۰۰,۰۰۰</span>
+        <span class="price-currency">تومان</span></div>
       </div>
-      <div class="item-price">
-        <span class="price-value">۱۲,۰۰۰,۰۰۰</span>
-        <span class="price-currency">تومان</span>
-      </div>
+      <div class="item-subtitle">ارائه راهنمای کاربری و فنی، آموزش تیم‌ها و ۲ ماه پشتیبانی پس از راه‌اندازی.</div>
     </div>
 
   </div>
 
   <!-- ========== PRICE SUMMARY ========== -->
   <div class="summary-section">
-    <div class="section-title"><h2><i class="fas fa-sack-dollar"></i> خلاصه قیمت</h2></div>
+    <div class="section-title"><h2><i class="fas fa-sack-dollar"></i> خلاصه قیمت (دستمزد اولیه)</h2></div>
     <div class="summary-card">
       <div class="summary-divider"></div>
       <div class="summary-rows">
         <div class="summary-row">
-          <span class="label"><i class="fas fa-cubes"></i> تعداد خدمات انتخاب شده</span>
-          <span class="value" id="selectedCount">۱۰</span>
+          <span class="label"><i class="fas fa-cubes"></i> تعداد ماژول‌های پروژه</span>
+          <span class="value" id="selectedCount">۲۱ ماژول</span>
         </div>
         <div class="summary-row">
-          <span class="label"><i class="fas fa-coins"></i> جمع کل</span>
-          <span class="value" id="totalPrice">۱۰۸,۰۰۰,۰۰۰ تومان</span>
+          <span class="label"><i class="fas fa-coins"></i> جمع کل ماژول‌های پروژه</span>
+          <span class="value" id="totalPrice">۱,۳۰۰,۰۰۰,۰۰۰ تومان</span>
         </div>
-        <div class="summary-row discount">
-          <span class="label"><i class="fas fa-gift"></i> تخفیف (۵٪)</span>
-          <span class="value" id="discountAmount">- ۵,۴۰۰,۰۰۰ تومان</span>
+        <div class="summary-row note-row">
+          <span class="label"><i class="fas fa-server"></i> هزینه‌های زیرساخت، درگاه، پیامک و سهمیه ایران‌ساین</span>
+          <span class="value">خارج از دستمزد (بر عهده کارفرما)</span>
         </div>
         <div class="summary-row total">
-          <span class="label"><i class="fas fa-hand-holding-dollar"></i> مبلغ قابل پرداخت</span>
-          <span class="value" id="finalTotal">۱۰۲,۶۰۰,۰۰۰ تومان</span>
+          <span class="label"><i class="fas fa-hand-holding-dollar"></i> مبلغ نهایی دستمزد اولیه</span>
+          <span class="value" id="finalTotal">۱,۳۰۰,۰۰۰,۰۰۰ تومان</span>
         </div>
       </div>
       <div class="amount-in-words">
         <i class="fas fa-pen" style="margin-left: 6px; color: var(--gold);"></i>
         <strong>مبلغ به حروف:</strong>
-        <span id="amountInWords">صد و دو میلیون و ششصد هزار تومان</span>
+        <span id="amountInWords">یک میلیارد و سیصد میلیون تومان</span>
+      </div>
+      <div class="scope-note">
+        <strong>نکته:</strong> مبلغ فوق صرفاً دستمزد اولیه طراحی و توسعه نرم‌افزار است؛ هزینه‌های سرور، دامنه، پیامک و امضای دیجیتال بر عهده کارفرما می‌باشد.
       </div>
     </div>
   </div>
 
   <!-- ========== PAYMENT TERMS ========== -->
   <div class="payment-section">
-    <div class="section-title"><h2><i class="fas fa-clipboard-list"></i> شرایط پرداخت</h2></div>
+    <div class="section-title"><h2><i class="fas fa-clipboard-list"></i> شرایط پرداخت (هم‌راستا با فازهای اجرایی)</h2></div>
     <div class="payment-grid">
       <div class="payment-card">
         <div class="payment-step" style="--step-index: 0">۱</div>
-        <h4>پیش پرداخت</h4>
-        <p>هنگام عقد قرارداد</p>
+        <h4>پیش‌پرداخت و فاز ۰</h4>
+        <p>هنگام عقد قرارداد و تثبیت زیرساخت</p>
         <div class="payment-percent">۴۰٪</div>
+        <div class="payment-amount" id="payStep1">۵۲۰,۰۰۰,۰۰۰ تومان</div>
       </div>
       <div class="payment-card">
         <div class="payment-step" style="--step-index: 1">۲</div>
-        <h4>تحویل نسخه اولیه</h4>
-        <p>پس از تایید اولیه پروژه</p>
-        <div class="payment-percent">۳۰٪</div>
+        <h4>تحویل فاز ۱</h4>
+        <p>فروش، وایت‌لیست، مالی و Sandbox</p>
+        <div class="payment-percent">۲۵٪</div>
+        <div class="payment-amount" id="payStep2">۳۲۵,۰۰۰,۰۰۰ تومان</div>
       </div>
       <div class="payment-card">
         <div class="payment-step" style="--step-index: 2">۳</div>
-        <h4>تحویل نهایی</h4>
-        <p>پس از تایید نهایی کارفرما</p>
-        <div class="payment-percent">۳۰٪</div>
+        <h4>تحویل فاز ۲</h4>
+        <p>قرارداد، پرونده، گمرک، شاسی و کاردکس</p>
+        <div class="payment-percent">۲۰٪</div>
+        <div class="payment-amount" id="payStep3">۲۶۰,۰۰۰,۰۰۰ تومان</div>
+      </div>
+      <div class="payment-card">
+        <div class="payment-step" style="--step-index: 3">۴</div>
+        <h4>تحویل نهایی و Go-Live</h4>
+        <p>اتصال Live، گزارش صمت و تحویل</p>
+        <div class="payment-percent">۱۵٪</div>
+        <div class="payment-amount" id="payStep4">۱۹۵,۰۰۰,۰۰۰ تومان</div>
       </div>
     </div>
   </div>
 
+  <!-- ========== 2-MONTH SCHEDULE & MIGRATION PHASES ========== -->
+  <section class="timeline-section">
+    <div class="section-title"><h2><i class="fas fa-calendar-check"></i> برنامه زمان‌بندی دوماهه و فازهای گذار</h2></div>
+    <div class="timeline-card">
+      <p class="timeline-intro">
+        اجرای پروژه طی <strong>۸ هفته (۲ ماه کاری)</strong> و با <strong>مهاجرت تدریجی به زیرساخت جدید</strong> بدون توقف ناگهانی سرویس انجام می‌شود.
+      </p>
+
+      <div class="gantt-wrap">
+        <div class="gantt-grid">
+          <div class="gantt-month-row">
+            <div></div>
+            <div class="gantt-month">ماه اول — زیرساخت، فروش و مالی</div>
+            <div class="gantt-month">ماه دوم — عملیات، گذار نهایی و تحویل</div>
+          </div>
+          <div class="gantt-row gantt-header">
+            <div style="text-align:right;">فاز اجرایی</div>
+            <div>هفته ۱</div>
+            <div>هفته ۲</div>
+            <div>هفته ۳</div>
+            <div>هفته ۴</div>
+            <div>هفته ۵</div>
+            <div>هفته ۶</div>
+            <div>هفته ۷</div>
+            <div>هفته ۸</div>
+          </div>
+          <div class="gantt-row">
+            <div class="gantt-label">فاز ۰ — زیرساخت و مهاجرت آزمایشی</div>
+            <div class="gantt-bar p0" style="grid-column: 2 / span 2;">زیرساخت + RBAC</div>
+          </div>
+          <div class="gantt-row">
+            <div class="gantt-label">فاز ۱ — فروش، مالی و تست موازی</div>
+            <div class="gantt-bar p1" style="grid-column: 4 / span 2;">فروش و مالی</div>
+          </div>
+          <div class="gantt-row">
+            <div class="gantt-label">فاز ۲ — عملیات و آماده‌سازی گذار</div>
+            <div class="gantt-bar p2" style="grid-column: 6 / span 2;">قرارداد و شاسی</div>
+          </div>
+          <div class="gantt-row">
+            <div class="gantt-label">گذار نهایی (Cutover)</div>
+            <div class="gantt-bar cutover" style="grid-column: 8 / span 1;">مهاجرت</div>
+          </div>
+          <div class="gantt-row">
+            <div class="gantt-label">فاز ۳ — تثبیت و تحویل نهایی</div>
+            <div class="gantt-bar p3" style="grid-column: 9 / span 1;">تحویل</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phases-grid">
+        <div class="phase-card">
+          <div class="phase-head">
+            <div class="phase-title"><i class="fas fa-server"></i> فاز ۰ — زیرساخت جدید و آماده‌سازی مهاجرت</div>
+            <div class="phase-badges">
+              <span class="phase-pill">هفته ۱ تا ۲</span>
+              <span class="phase-pill gate">گذار میانی ۰</span>
+            </div>
+          </div>
+          <div class="phase-body">راه‌اندازی سرور و PostgreSQL در محیط آزمایشی، کنترل دسترسی و انتقال آزمایشی داده‌ها.</div>
+          <div class="phase-gate"><strong>معیار عبور:</strong> تأیید محیط Staging و هم‌راستا با پرداخت اول (۴۰٪).</div>
+        </div>
+
+        <div class="phase-card">
+          <div class="phase-head">
+            <div class="phase-title"><i class="fas fa-layer-group"></i> فاز ۱ — فروش، مالی و اجرای موازی</div>
+            <div class="phase-badges">
+              <span class="phase-pill">هفته ۳ تا ۴</span>
+              <span class="phase-pill gate">گذار میانی ۱</span>
+            </div>
+          </div>
+          <div class="phase-body">تکمیل نمایشگاه، کاتالوگ، بخشنامه فروش، وایت‌لیست، مشتریان و ماژول مالی با تست کاربری موازی.</div>
+          <div class="phase-gate"><strong>معیار عبور:</strong> تأیید تست فروش و حسابداری؛ هم‌راستا با پرداخت دوم (۲۵٪).</div>
+        </div>
+
+        <div class="phase-card">
+          <div class="phase-head">
+            <div class="phase-title"><i class="fas fa-file-contract"></i> فاز ۲ — عملیات خودرو و آماده‌سازی انتقال</div>
+            <div class="phase-badges">
+              <span class="phase-pill">هفته ۵ تا ۶</span>
+              <span class="phase-pill gate">گذار میانی ۲</span>
+            </div>
+          </div>
+          <div class="phase-body">تکمیل قرارداد دیجیتال، پرونده فروش، گمرک، شاسی، کاردکس و تحویل به‌همراه آزمون نهایی مهاجرت و بازگشت.</div>
+          <div class="phase-gate"><strong>معیار عبور:</strong> تأیید چک‌لیست قبل از انتقال؛ هم‌راستا با پرداخت سوم (۲۰٪).</div>
+        </div>
+
+        <div class="phase-card is-cutover">
+          <div class="phase-head">
+            <div class="phase-title"><i class="fas fa-right-left"></i> گذار نهایی (Cutover) — انتقال به زیرساخت اصلی</div>
+            <div class="phase-badges">
+              <span class="phase-pill cut">هفته ۷</span>
+              <span class="phase-pill cut">نقطه انتقال</span>
+            </div>
+          </div>
+          <div class="phase-body">پشتیبان‌گیری کامل، انتقال نهایی داده‌ها به سرور جدید و اتصال رسمی درگاه، پیامک و امضای دیجیتال.</div>
+          <div class="phase-gate"><strong>معیار عبور:</strong> سلامت کامل سرویس‌های اصلی روی نسخه نهایی با امکان بازگشت فوری.</div>
+        </div>
+
+        <div class="phase-card">
+          <div class="phase-head">
+            <div class="phase-title"><i class="fas fa-flag-checkered"></i> فاز ۳ — تثبیت، گزارش‌ها و تحویل نهایی</div>
+            <div class="phase-badges">
+              <span class="phase-pill">هفته ۸</span>
+              <span class="phase-pill gate">تحویل نهایی</span>
+            </div>
+          </div>
+          <div class="phase-body">فعالسازی گزارش‌های صمت و تیکتینگ، پایش هفته نخست، آموزش تیم‌ها و آغاز ۲ ماه پشتیبانی اولیه.</div>
+          <div class="phase-gate"><strong>معیار تحویل:</strong> تحویل نهایی و هم‌راستا با پرداخت چهارم (۱۵٪).</div>
+        </div>
+      </div>
+
+      <div class="migration-rules">
+        <strong>پیش‌نیاز کارفرما:</strong> تأمین سرور و دامنه در هفته اول و ارائه دسترسی درگاه، پیامک و امضای دیجیتال تا پایان هفته پنجم.
+      </div>
+    </div>
+  </section>
+
   <!-- ========== FOOTER ========== -->
   <footer class="invoice-footer">
     <div class="footer-contact">
-      <div class="contact-item"><i class="fas fa-envelope"></i> <strong>ایمیل:</strong> s.omid.m.mehr@gmail.com</div>
-      <div class="contact-item"><i class="fas fa-phone-alt"></i> <strong>موبایل:</strong> ۰۹۱۵-۹۱۱-۳۹۰۴</div>
+      <div class="contact-item"><i class="fas fa-envelope"></i> <strong>ایمیل:</strong> <span class="ltr-num">s.omid.m.mehr@gmail.com</span></div>
+      <div class="contact-item"><i class="fas fa-phone-alt"></i> <strong>موبایل:</strong> <span class="ltr-num">۰۹۱۵-۹۱۱-۳۹۰۴</span></div>
     </div>
     <div class="footer-actions">
       <button class="btn btn-primary" onclick="window.print()"><i class="fas fa-print"></i> چاپ پیش‌فاکتور</button>
     </div>
     <div class="footer-note">
       <i class="far fa-clock" style="margin-left: 4px;"></i>
-      این پیش‌فاکتور به مدت <strong>۷ روز</strong> معتبر می‌باشد. قیمت‌ها به تومان می‌باشد.
+      این پیش‌فاکتور به مدت <strong>۱۴ روز</strong> معتبر می‌باشد. تمامی مبالغ به <strong>تومان</strong> (دستمزد اولیه) درج شده‌اند.
     </div>
   </footer>
 
@@ -1980,7 +2615,7 @@ function toPersianNum(str) {
 }
 
 function formatNumber(num) {
-  return toPersianNum(num.toLocaleString('fa-IR'));
+  return toPersianNum(Math.round(num).toLocaleString('fa-IR'));
 }
 
 /* ============================================================
@@ -2021,7 +2656,7 @@ function numberToWords(n) {
     return parts.join(' و ');
   }
 
-  let remaining = n;
+  let remaining = Math.round(n);
   const wordParts = [];
 
   for (let i = positions.length - 1; i >= 0; i--) {
@@ -2037,8 +2672,7 @@ function numberToWords(n) {
 }
 
 function getAmountInWords(amount) {
-  const words = numberToWords(amount);
-  return words + ' تومان';
+  return numberToWords(amount) + ' تومان';
 }
 
 /* ============================================================
@@ -2048,59 +2682,69 @@ function getPersianDate() {
   const now = new Date();
   const options = { year: 'numeric', month: 'long', day: 'numeric', calendar: 'persian' };
   try {
-    const formatter = new Intl.DateTimeFormat('fa-IR', options);
-    return formatter.format(now);
+    return new Intl.DateTimeFormat('fa-IR', options).format(now);
   } catch (e) {
     const persianYear = now.getFullYear() - 621;
     return toPersianNum(String(persianYear)) + '/' + toPersianNum(String(now.getMonth() + 1)) + '/' + toPersianNum(String(now.getDate()));
   }
 }
 
-function getPersianDateAfter(days) {
-  const now = new Date();
-  const future = new Date(now);
-  future.setDate(future.getDate() + days);
-  const options = { year: 'numeric', month: 'long', day: 'numeric', calendar: 'persian' };
-  try {
-    const formatter = new Intl.DateTimeFormat('fa-IR', options);
-    return formatter.format(future);
-  } catch (e) {
-    const persianYear = future.getFullYear() - 621;
-    return toPersianNum(String(persianYear)) + '/' + toPersianNum(String(future.getMonth() + 1)) + '/' + toPersianNum(String(future.getDate()));
-  }
-}
-
 /* ============================================================
    Core Logic
    ============================================================ */
-const DISCOUNT_RATE = 0.05;
+const PAYMENT_SPLITS = [
+  { id: 'payStep1', rate: 0.40 },
+  { id: 'payStep2', rate: 0.25 },
+  { id: 'payStep3', rate: 0.20 },
+  { id: 'payStep4', rate: 0.15 }
+];
 
-function updateSummary() {
+function computeTotals() {
   const items = document.querySelectorAll('.item-card');
   let total = 0;
   let selectableCount = 0;
   let requiredCount = 0;
+  const groupTotals = { g1: 0, g2: 0, g3: 0, g4: 0 };
 
   items.forEach(function(item) {
     const checkbox = item.querySelector('input[type="checkbox"]');
     const price = parseInt(item.getAttribute('data-price'), 10);
+    const group = item.getAttribute('data-group');
     const isRequired = item.classList.contains('required');
 
     if (isRequired) {
       total += price;
       requiredCount++;
+      if (group && groupTotals[group] !== undefined) groupTotals[group] += price;
       item.classList.remove('unchecked');
-    } else if (checkbox.checked) {
+    } else if (checkbox && checkbox.checked) {
       total += price;
       selectableCount++;
+      if (group && groupTotals[group] !== undefined) groupTotals[group] += price;
       item.classList.remove('unchecked');
     } else {
       item.classList.add('unchecked');
     }
   });
 
-  const discount = Math.round(total * DISCOUNT_RATE);
-  const finalTotal = total - discount;
+  return { total: total, selectableCount: selectableCount, requiredCount: requiredCount, groupTotals: groupTotals };
+}
+
+function updatePaymentSchedule(finalTotal) {
+  let allocated = 0;
+  PAYMENT_SPLITS.forEach(function(step, index) {
+    const amount = index === PAYMENT_SPLITS.length - 1
+      ? finalTotal - allocated
+      : Math.round(finalTotal * step.rate);
+    allocated += amount;
+    const el = document.getElementById(step.id);
+    if (el) el.textContent = formatNumber(amount) + ' تومان';
+  });
+}
+
+function updateSummary() {
+  const res = computeTotals();
+  const finalTotal = res.total;
 
   // Cancel any running count-up animations
   ['totalPrice', 'finalTotal'].forEach(function(id) {
@@ -2108,11 +2752,18 @@ function updateSummary() {
     if (el && el._animFrame) cancelAnimationFrame(el._animFrame);
   });
 
-  document.getElementById('selectedCount').textContent = formatNumber(selectableCount) + ' انتخابی + ' + formatNumber(requiredCount) + ' اجباری';
-  document.getElementById('totalPrice').textContent = formatNumber(total) + ' تومان';
-  document.getElementById('discountAmount').textContent = '- ' + formatNumber(discount) + ' تومان';
+  Object.keys(res.groupTotals).forEach(function(g) {
+    const el = document.getElementById('subtotal-' + g);
+    if (el) el.textContent = formatNumber(res.groupTotals[g]) + ' تومان';
+  });
+
+  document.getElementById('selectedCount').textContent = res.selectableCount === 0
+    ? formatNumber(res.requiredCount) + ' ماژول'
+    : formatNumber(res.selectableCount) + ' انتخابی + ' + formatNumber(res.requiredCount) + ' اجباری';
+  document.getElementById('totalPrice').textContent = formatNumber(res.total) + ' تومان';
   document.getElementById('finalTotal').textContent = formatNumber(finalTotal) + ' تومان';
   document.getElementById('amountInWords').textContent = getAmountInWords(finalTotal);
+  updatePaymentSchedule(finalTotal);
 }
 
 /* ============================================================
@@ -2121,9 +2772,12 @@ function updateSummary() {
 function initToggle() {
   const cards = document.querySelectorAll('.item-card:not(.required)');
   cards.forEach(function(card) {
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
     card.addEventListener('click', function(e) {
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'LABEL') return;
       const checkbox = card.querySelector('input[type="checkbox"]');
+      if (!checkbox) return;
       checkbox.checked = !checkbox.checked;
       updateSummary();
     });
@@ -2167,11 +2821,10 @@ function initScrollReveal() {
 
   const cards = document.querySelectorAll('.item-card');
   cards.forEach(function(card, i) {
-    // Reset animation
     card.style.opacity = '0';
     card.style.transform = 'translateY(20px)';
     card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-    card.style.transitionDelay = (i * 0.03) + 's';
+    card.style.transitionDelay = (i * 0.025) + 's';
   });
 
   const observer = new IntersectionObserver(function(entries) {
@@ -2202,24 +2855,11 @@ function initSummaryCountUp() {
     entries.forEach(function(entry) {
       if (entry.isIntersecting) {
         observer.unobserve(entry.target);
-        // Calculate total
-        const items = document.querySelectorAll('.item-card');
-        let total = 0;
-        items.forEach(function(item) {
-          const checkbox = item.querySelector('input[type="checkbox"]');
-          const price = parseInt(item.getAttribute('data-price'), 10);
-          const isRequired = item.classList.contains('required');
-          if (isRequired || checkbox.checked) {
-            total += price;
-          }
-        });
-        const discount = Math.round(total * DISCOUNT_RATE);
-        const finalTotal = total - discount;
-
+        const res = computeTotals();
         const totalEl = document.getElementById('totalPrice');
         const finalEl = document.getElementById('finalTotal');
-        if (totalEl) { totalEl._countUp = true; animateValue(totalEl, 0, total, 800); }
-        if (finalEl) { finalEl._countUp = true; animateValue(finalEl, 0, finalTotal, 1000); }
+        if (totalEl) animateValue(totalEl, 0, res.total, 800);
+        if (finalEl) animateValue(finalEl, 0, res.total, 1000);
       }
     });
   }, { threshold: 0.3 });
